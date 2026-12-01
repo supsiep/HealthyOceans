@@ -155,6 +155,11 @@
 
 /* -------------------- Make Post -------------------- */
 
+.action-button-post:hover {
+    background-color: #65CEEF;
+
+}
+
 .posts {
     display: flex;
     flex-direction: column;
