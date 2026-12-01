@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>{{ config('app.name', 'Healthy Oceans') }}</title>
+
+        @vite(['resources/css/community.css'])
+    </head>
+    <body class="">
+        <main class="">
+            <section class="hero">
+                <div class="hero-content">
+                    <p>Community</p>
+                    <h1>Share. Learn. <span>Inspire</span></h1>
+                    <p>Connect with creators, get inspired by others, and bring your idea’s tp life with Healthy oceans. </p>
+                    <a href="#" class="start-action">Start action</a>
+                </div>
+            </section>
+
+            <section class="community">
+                <div class="community-layout">
+                    <aside class="categories">
+                        <div class="filter">
+                            <button class="filter-button">
+                                <img src="{{ asset('img/filter.png') }}" alt="Filter">
+                            </button>
+                        </div>
+
+                        <div class="category-tabs">
+                            <div class="category-list">
+                                <button class="category-button">
+                                    <img src="{{ asset('img/people-filled.png') }}" alt="">
+                                    <span>All Posts</span>
+                                    <p>12389</p>
+                                </button>
+
+                                <button class="category-button">
+                                    <img src="{{ asset('img/people-outline.png') }}" alt="">
+                                    <span>Following</span>
+                                    <p>89</p>
+                                </button>
+
+                                <button class="category-button">
+                                    <img src="{{ asset('img/calendar.png') }}" alt="">
+                                    <span>Events</span>
+                                    <p>13</p>
+                                </button>
+
+                                <button class="category-button">
+                                    <img src="{{ asset('img/camera.png') }}" alt="">
+                                    <span>Video Projects</span>
+                                    <p>7</p>
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <main class="posts">
+                        <div class="make-posts">
+                            <div class="make-post-header">
+                                <img src="{{ asset('img/profile.png') }}" alt="Profile Picture">
+                            </div>
+                            <div class="make-post-actions">
+                                <input type="text" placeholder="Share your idea...">
+
+                                <button class="action-button">
+                                    <img class="paperclip" src="{{ asset('img/paperclip.png') }}" alt="paperclip img">
+                                </button>
+
+                                <button class="action-button-post">Share</button>
+                            </div>
+                        </div>
+                        <div class="sorting">
+                            <button class="sort-button">Trending</button>
+                            <button class="sort-button">Latest</button>
+                            <button class="sort-button">Most Liked</button>
+                        </div>
+                    </main>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

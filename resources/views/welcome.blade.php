@@ -114,7 +114,6 @@
                                 Deploy now
                             </a>
                         </li>
-                    </ul>
 
                     <p class="mt-6 lg:mt-10 text-[#706f6c] dark:text-[#A1A09A]">
                         v{{ app()->version() }}
