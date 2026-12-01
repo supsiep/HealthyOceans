@@ -1,3 +1,246 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/Figtree/Figtree-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Proxima Nova";
+    src: url("../fonts/ProximaNova/ProximaNovaRegular/ProximaNovaRegular.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Proxima Nova";
+    src: url("../fonts/ProximaNova/ProximaNovaBold/ProximaNovaBold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+.donation-page {
+    min-height: 100vh;
+    margin: 0;
+    color: #003b58;
+    font-family: "Figtree", sans-serif;
+    font-size: 20px;
+    background-image: url("/public/walvis2.png");
+    background-position: center 20%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.donation-hero {
+    margin-top: 200px;
+    margin-left: 45px;
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 32px clamp(24px, 5.5vw, 80px) 48px;
+}
+
+.donation-page h1 {
+
+    font-family: "Proxima Nova", sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.donation-page h1 span {
+    color: #65D1FF;
+}
+
+.donation-page p {
+    font-weight:520;
+    margin-top: 20px;
+    margin-bottom: 35px;
+    line-height: 1.25;
+}
+
+
+#donation-form {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+}
+
+#donor-details {
+    display: grid;
+    gap: 8px;
+}
+
+#donation-form input:not([type="checkbox"]):not([type="radio"]),
+#donation-form select,
+#donation-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #7b9dad;
+    border-radius: 4px;
+    font: inherit;
+}
+#donation-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#donation-form fieldset{
+    display: flex;
+    width: 350px;
+    max-width: 100%;
+    padding: 0;
+    border: 1px solid #7b9dad;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#donation-form fieldset label{
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    gap: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+#donation-form fieldset input[type="radio"]{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+#donation-form fieldset label:has(input:checked){
+    color:white;
+    background: #003b58;
+}
+
+#donation-form fieldset label:has(input:focus-visible){
+    outline: 2px solid #003b58;
+    outline-offset: -2px;
+}
+
+#donation-form button {
+    justify-self: start;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 4px;
+    color: #003b58;
+    background: #FCDA64;
+    font:inherit;
+    cursor: pointer;
+}
+
+#donation-form button:hover{
+    background: #e3c13c;
+}
+
+.donation-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.anonymous-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border: 1px solid #7b9dad;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.anonymous-toggle input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.anonymous-toggle:has(input:checked) {
+    color: white;
+    background: #003b58;
+}
+
+.anonymous-toggle:has(input:focus-visible) {
+    outline: 2px solid #003b58;
+    outline-offset: 2px;
+}
+
+#donor-details[hidden]{
+    display: none;
+}
+
+.name-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.payment-and-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.payment-methods p {
+    margin: 0 0 8px;
+}
+
+.payment-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.payment-icons img {
+    display: block;
+    width: auto;
+    height: 30px;
+    max-width: 76px;
+    object-fit: contain;
+}
+
+.donation-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .payment-and-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.payment-methods p {
+    margin: 12px 0 8px;
+}
+
+.payment-icons{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.payment-icons img{
+    display: block;
+    width: auto;
+    height: 60px;
+    max-width: 85px;
+    object-fit: contain;
+}
