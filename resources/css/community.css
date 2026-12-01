@@ -34,6 +34,10 @@
     transition: background-color 0.3s ease;
 }
 
+.start-action:hover {
+    background-color: #65CEEF;
+}
+
 /* -------------------- Main layout -------------------- */
 
 .community-layout {
@@ -104,6 +108,10 @@
     object-fit: contain;
 }
 
+.filter-button:hover {
+    transform: scale(1.3);
+}
+
 /* -------------------- Category buttons -------------------- */
 
 .category-list {
@@ -134,7 +142,7 @@
     background-color: #65CEEF;
     font-weight: bold;
     border-radius: 5px; 
-    
+    transform: scale(1.1);
 }
 
 /* -------------------- Hero typography -------------------- */
@@ -190,6 +198,10 @@
     width: 20px;
     height: 20px;
     object-fit: contain;
+}
+
+.paperclip:hover {
+    transform: scale(1.3);
 }
 
 .action-button-post {
