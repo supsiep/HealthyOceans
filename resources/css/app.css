@@ -65,8 +65,8 @@
 
 
 #donation-form {
-    /*display: grid;*/
-    /*gap: 8px;*/
+    display: grid;
+    gap: 12px;
     max-width: 720px;
 }
 
@@ -189,9 +189,41 @@
     gap: 12px;
 }
 
-@media (max-width: 600px){
-    .name-fields{
-        grid-template-columns: 1fr;
+.payment-and-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.payment-methods p {
+    margin: 0 0 8px;
+}
+
+.payment-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.payment-icons img {
+    display: block;
+    width: auto;
+    height: 30px;
+    max-width: 76px;
+    object-fit: contain;
+}
+
+.donation-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .payment-and-actions {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 
@@ -208,7 +240,7 @@
 .payment-icons img{
     display: block;
     width: auto;
-    height: 85px;
+    height: 60px;
     max-width: 85px;
     object-fit: contain;
 }

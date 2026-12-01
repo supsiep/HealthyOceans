@@ -9,7 +9,7 @@
 <body class="donation-page">
 <main class="donation-hero">
     <h1>
-        <span>Help keep our</span><br>oceans healthy</h1>
+        <span>Help Keep Our</span><br>Oceans Healthy.</h1>
 
     <p> Your donation fuels real action - from restoring
         <br>marine habitats to reducing ocean pollution
@@ -58,23 +58,25 @@
         <label fpr="message">Message (optional)</label>
         <textarea id="message" name="message"></textarea>
 
-        <div class="donation-actions">
-            <button type="submit">Donate</button>
+        <div class="payment-and-actions">
+            <div class="payment-methods">
+                <p>Payment methods</p>
 
-            <label class="anonymous-toggle">
-                <input id="anonymous" name="anonymous" type="checkbox">
-                Donate anonymously
-            </label>
-        </div>
+                <div class="payment-icons">
+                    <img src="{{ asset('ideal wero logo.png') }}" alt="iDEAL / Wero">
+                    <img src="{{ asset('mastercard.svg.png') }}" alt="Mastercard">
+                    <img src="{{ asset('applepay.png') }}" alt="Apple Pay">
+                    <img src="{{ asset('visa.png') }}" alt="Visa">
+                </div>
+            </div>
 
-        <div class="payment-methods">
-            <p>Payment methods</p>
+            <div class="donation-actions">
+                <button type="submit">Donate</button>
 
-            <div class="payment-icons">
-                <img src="{{ asset('ideal wero logo.png') }}" alt="iDEAL / Wero">
-                <img src="{{ asset('mastercard.svg.png') }}" alt="Mastercard">
-                <img src="{{ asset('applepay.png') }}" alt="Apple Pay">
-                <img src="{{ asset('visa.png') }}" alt="Visa">
+                <label class="anonymous-toggle">
+                    <input id="anonymous" name="anonymous" type="checkbox">
+                    Donate anonymously
+                </label>
             </div>
         </div>
     </form>
