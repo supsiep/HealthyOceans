@@ -1,0 +1,42 @@
+<footer>
+    <div class="footer-container">
+
+        <div class="footer-nav">
+            <div class="flex-1">
+                <img class="logo-img" src="{{asset('images/healthy-oceans-logo-blauw.png')}}" alt="logo">
+            </div>
+            <ul class="footer-list flex-1">
+                <li><a class="footer-link" href="#">Home</a></li>
+                <li><a class="footer-link" href="#">About</a></li>
+                <li><a class="footer-link" href="#">Contact</a></li>
+            </ul>
+            <div class="flex-1"></div>
+        </div>
+
+{{--        <div class="line"></div>--}}
+        <hr>
+        <div class="footer-info">
+            <div class="newsletter">
+                <h4>Newsletter</h4>
+                <p class="footer-text">Subscribe to our newsletter to stay updated on the latest news and events.</p>
+                <form class="footer-form" action="/newsletter">
+                    <input class="footer-input" type="email" placeholder="Your email" required>
+                    <button class="footer-button" type="submit">Subscribe</button>
+                </form>
+            </div>
+            <div class="social-media">
+                <ul class="socials-list">
+                    <li><a href="#"><img class="socials-icon" src="{{asset('images/facebook-icon.png')}}" alt="Facebook"></a></li>
+                    <li><a href="#"><img class="socials-icon" src="{{asset('images/linkedin-icon.png')}}" alt="Twitter"></a></li>
+                    <li><a href="#"><img class="socials-icon" src="{{asset('images/instagram-icon.png')}}" alt="Instagram"></a></li>
+                </ul>
+                <p class="socials-text">Follow our socials!</p>
+                <div class="flex-1"></div>
+                <p id="copyright">&copy; 2026 Healthy Oceans. All rights reserved.</p>
+            </div>
+            <div class="footer-donate">
+                <a class="footer-donate-button" href="/donate">Donate</a>
+            </div>
+        </div>
+    </div>
+</footer>
