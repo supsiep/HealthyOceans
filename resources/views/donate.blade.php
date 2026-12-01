@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Donate</title>
+    @vite('resources/css/app.css')
 </head>
-<body>
+<body class="donation-page">
 
 <h1>Help keep our oceans healthy</h1>
 
@@ -20,10 +21,10 @@
 
         <label for="last-name"> Last name</label>
         <input id="last-name" name="last_name" type="text" required>
-    </div>
 
-    <label for="email"> Email adress</label>
-    <input id="email" name="email" type="email" required>
+        <label for="email"> Email adress</label>
+        <input id="email" name="email" type="email" required>
+    </div>
 
     <label for="donate-area"> Donation area</label>
     <select id="area" name="area" required>

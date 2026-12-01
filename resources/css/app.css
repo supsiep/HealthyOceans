@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/Figtree/Figtree-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Proxima Nova";
+    src: url("../fonts/ProximaNova/ProximaNovaRegular/ProximaNovaRegular.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Proxima Nova";
+    src: url("../fonts/ProximaNova/ProximaNovaBold/ProximaNovaBold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+.donation-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 48px;
+    color: #003b58;
+    font-family: "Figtree", sans-serif;
+    font-size: 20px;
+}
+
+.donation-page h1 {
+    font-family: "Proxima Nova", sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+}
