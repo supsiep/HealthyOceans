@@ -7,54 +7,79 @@
     @vite('resources/css/app.css')
 </head>
 <body class="donation-page">
+<main class="donation-hero">
+    <h1>
+        <span>Help keep our</span><br>oceans healthy</h1>
 
-<h1>Help keep our oceans healthy</h1>
+    <p> Your donation fuels real action - from restoring
+        <br>marine habitats to reducing ocean pollution
+        <br>and protecting marine</p>
 
-<form id="donation-form">
+    <form id="donation-form">
 
-    <label for="amount">Donation amount (€)</label>
-    <input id="amount" type="number" min="1" step="1">
+        <fieldset aria-label="Donation frequency">
+            <label>
+                <input type="radio" name="frequency" value="one-time" checked>
+                One time
+            </label>
 
-    <div id="donor-details">
-        <label for="first-name"> First name</label>
-        <input id="first-name" name="first_name" type="text" required>
+            <label>
+                <input type="radio" name="frequency" value="monthly">
+                Monthly
+            </label>
+        </fieldset>
 
-        <label for="last-name"> Last name</label>
-        <input id="last-name" name="last_name" type="text" required>
+        <div id="donor-details">
+            <div class="name-fields">
+                <div>
+                    <label for="first-name"> First name</label>
+                    <input id="first-name" name="first_name" type="text" required>
+                </div>
+                <div>
+                    <label for="last-name"> Last name</label>
+                    <input id="last-name" name="last_name" type="text" required>
+                </div>
+            </div>
+            <label for="email"> Email address</label>
+            <input id="email" name="email" type="email" required>
+        </div>
 
-        <label for="email"> Email adress</label>
-        <input id="email" name="email" type="email" required>
-    </div>
+        <label for="amount">Donation amount (€)</label>
+        <input id="amount" type="number" min="1" step="1">
 
-    <label for="donate-area"> Donation area</label>
-    <select id="area" name="area" required>
-        <option value="">Choose a focus area</option>
-        <option value="habitats">Restoring marine habitats</option>
-        <option value="pollution">Reducing ocean pollution</option>
-        <option value="wildlife">Protecting marine wildlife</option>
-    </select>
+        <label for="donate-area"> Donation area</label>
+        <select id="area" name="area" required>
+            <option value="">Choose a focus area</option>
+            <option value="habitats">Restoring marine habitats</option>
+            <option value="pollution">Reducing ocean pollution</option>
+            <option value="wildlife">Protecting marine wildlife</option>
+        </select>
 
-    <label fpr="message">Message (optional)</label>
-    <textarea id="message" name="message"></textarea>
+        <label fpr="message">Message (optional)</label>
+        <textarea id="message" name="message"></textarea>
 
-    <label> <input id="anonymous" name="anonymous" type="checkbox"> Donate anonymously</label>
+        <div class="donation-actions">
+            <button type="submit">Donate</button>
 
-    <button type="submit">Donate</button>
+            <label class="anonymous-toggle">
+                <input id="anonymous" name="anonymous" type="checkbox">
+                Donate anonymously
+            </label>
+        </div>
 
-    <fieldset>
-        <legend>Donation frequency</legend>
+        <div class="payment-methods">
+            <p>Payment methods</p>
 
-        <label>
-            <input type="radio" name="frequency" value="one-time" checked>
-            One time
-        </label>
+            <div class="payment-icons">
+                <img src="{{ asset('ideal wero logo.png') }}" alt="iDEAL / Wero">
+                <img src="{{ asset('mastercard.svg.png') }}" alt="Mastercard">
+                <img src="{{ asset('applepay.png') }}" alt="Apple Pay">
+                <img src="{{ asset('visa.png') }}" alt="Visa">
+            </div>
+        </div>
+    </form>
+</main>
 
-        <label>
-            <input type="radio" name="frequency" value="monthly">
-            Monthly
-        </label>
-    </fieldset>
-</form>
 <script>
     const anonymousCheckbox = document.getElementById('anonymous');
     const donorDetails = document.getElementById('donor-details');
