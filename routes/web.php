@@ -17,9 +17,13 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// Route::get('/community', function () {
+//     return view('community');
+// })->middleware(['auth', 'verified'])->name('community');
+
 Route::get('/community', function () {
     return view('community');
-})->middleware(['auth', 'verified'])->name('community');
+})->name('community');
 
 
 Route::middleware('auth')->group(function () {

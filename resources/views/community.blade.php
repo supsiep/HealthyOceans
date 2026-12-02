@@ -6,11 +6,12 @@
 
         <title>{{ config('app.name', 'Healthy Oceans') }}</title>
 
-        @vite(['resources/css/community.css'])
+        @vite(['resources/css/app.css', 'resources/css/community.css'])
     </head>
     <body class="">
+    <x-header></x-header>
         <main class="">
-            <section class="hero">
+            <section class="hero" style="--hero-image: url('{{ asset('Images/stingray.png') }}');">
                 <div class="hero-content">
                     <p>Community</p>
                     <h1>Share. Learn. <span>Inspire</span></h1>
@@ -24,32 +25,32 @@
                     <aside class="categories">
                         <div class="filter">
                             <button class="filter-button">
-                                <img src="{{ asset('img/filter.png') }}" alt="Filter">
+                                <img src="{{ asset('Images/filter.png') }}" alt="Filter">
                             </button>
                         </div>
 
                         <div class="category-tabs">
                             <div class="category-list">
                                 <button class="category-button">
-                                    <img src="{{ asset('img/people-filled.png') }}" alt="">
+                                    <img src="{{ asset('Images/people-filled.png') }}" alt="">
                                     <span>All Posts</span>
                                     <p>12389</p>
                                 </button>
 
                                 <button class="category-button">
-                                    <img src="{{ asset('img/people-outline.png') }}" alt="">
+                                    <img src="{{ asset('Images/people-outline.png') }}" alt="">
                                     <span>Following</span>
                                     <p>89</p>
                                 </button>
 
                                 <button class="category-button">
-                                    <img src="{{ asset('img/calendar.png') }}" alt="">
+                                    <img src="{{ asset('Images/calendar.png') }}" alt="">
                                     <span>Events</span>
                                     <p>13</p>
                                 </button>
 
                                 <button class="category-button">
-                                    <img src="{{ asset('img/camera.png') }}" alt="">
+                                    <img src="{{ asset('Images/camera.png') }}" alt="">
                                     <span>Video Projects</span>
                                     <p>7</p>
                                 </button>
@@ -60,14 +61,14 @@
                     <main class="posts">
                         <div class="make-posts">
                             <div class="make-post-header">
-                                <img src="{{ asset('img/profile.png') }}" alt="Profile Picture">
+                                <img src="/" alt="Profile Picture">
                             </div>
                             <div class="make-post-actions">
                                 <input type="text" placeholder="Share your idea...">
 
                                 <button class="action-button">
-                                    <img class="paperclip" src="{{ asset('img/paperclip.png') }}" alt="paperclip img">
-                                </button>
+                                    <img class="paperclip" src="{{ asset('Images/paperclip.png') }}" alt="paperclip img">
+                                 </button>
 
                                 <button class="action-button-post">Share</button>
                             </div>
@@ -81,5 +82,6 @@
                 </div>
             </section>
         </main>
+        <x-footer></x-footer>
     </body>
 </html>

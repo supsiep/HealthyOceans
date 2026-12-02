@@ -9,7 +9,7 @@
 
             <nav class="header-nav">
                 <ul>
-                    <li><a class="link" href="/">community</a></li>
+                    <li><a class="link" href="{{ route('community') }}">community</a></li>
                     <li><a class="link" href="/contact">Contact</a></li>
                     <li><a class="link" href="/about">About</a></li>
 
