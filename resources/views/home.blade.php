@@ -31,6 +31,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans">
+<x-header></x-header>
 
 <div class="aspect-[3000/600] w-full bg-cover bg-[center_35%] py-10 px-14"
      style="background-image: url('{{ asset('images/banner-home.png') }}')">
@@ -116,6 +117,6 @@
 
     </div>
 </div>
-
+<x-footer></x-footer>
 </body>
 </html>
