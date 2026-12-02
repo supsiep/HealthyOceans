@@ -12,6 +12,12 @@ Route::get('/actions', function () {
 })
     -> name('actions');
 
+Route::get('/action-detail', function () {
+    return view('action-detail');
+})
+    -> name('action-detail');
+
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
