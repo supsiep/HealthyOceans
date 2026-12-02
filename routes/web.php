@@ -16,4 +16,20 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+
+//Campaign routes
+Route::get('/campaigns', [\App\Http\Controllers\CampaignController::class, 'index'])
+    ->name('campaigns.index');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/campaigns/create', [\App\Http\Controllers\CampaignController::class, 'create'])
+        ->name('campaigns.create');
+
+    Route::post('/campaigns', [\App\Http\Controllers\CampaignController::class, 'store'])
+        ->name('campaigns.store');
+});
+Route::get('/campaigns/{campaign}', [\App\Http\Controllers\CampaignController::class, 'show'])
+    ->whereNumber('campaign')
+    ->name('campaigns.show');
+
+require __DIR__ . '/auth.php';

@@ -1,3 +1,246 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*variables*/
+:root {
+    --dark-blue: #003755;
+    --yellow: #FCDA64;
+    --light-blue: #01CBE1;
+    --medium-blue: #59AEDD;
+    --white: #ffffff;
+
+    /*--font-reading-text:'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji' ;*/
+    /*--font-header1: 'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji';*/
+    /*--font-header2:'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji';*/
+    /*--font-header3:'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji';*/
+}
+
+/*global syling*/
+* {
+    box-sizing: border-box;
+}
+
+/*header styling*/
+header {
+    position: relative;
+    width: 100vw;
+    background-color: var(--white);
+    height: 10vh;
+    overflow: hidden;
+    align-content: center;
+}
+
+.header-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1;
+}
+
+.header-info {
+    display: flex;
+    grid-column: 1;
+    z-index: 3;
+}
+
+.header-nav {
+    grid-column: 2;
+    justify-content: center;
+    z-index: 3;
+}
+
+.header-actions {
+    grid-column: 3;
+    justify-self: end;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-img {
+    height: auto;
+    width: 50px;
+}
+
+ul {
+    display: flex;
+    flex-direction: row;
+    gap: 54px;
+}
+
+a {
+    color: var(--dark-blue);
+}
+
+h1 {
+    padding: 0 0 0 3vw;
+    color: var(--dark-blue);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.donate-button {
+    padding: 10px 20px;
+    background-color: var(--dark-blue);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+}
+
+.profile-img {
+    width: 46px;
+    height: auto;
+}
+
+.banner-img {
+    position: absolute;
+    right: 20px;
+    top: 0;
+    transform: translate(+10%, -65%);
+    width: 50vw;
+    height: auto;
+    z-index: 2;
+}
+
+/*footer*/
+footer {
+    background-color: var(--dark-blue);
+    /*height: 30vh;*/
+}
+
+.footer-container {
+    width: 80vw;
+    margin-inline: auto;
+    padding: 32px 0;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+}
+
+.footer-list {
+    align-content: center;
+    justify-content: center;
+    /*width: 80vw;*/
+}
+
+.footer-link {
+    color: var(--white);
+}
+
+.footer-link:hover, .link:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border: 0;
+    border-top: 2px solid var(--light-blue);
+    margin: 32px 0;
+}
+
+.footer-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 84px;
+}
+
+.newsletter {
+    display: flex;
+    flex-direction: column;
+}
+
+h4 {
+    color: var(--white);
+    font-size: 20px;
+}
+
+.footer-text {
+    color: var(--white);
+    padding: 20px 0;
+}
+
+.footer-form {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-input {
+    flex: 2;
+    background-color: var(--dark-blue);
+    border: 1px solid var(--light-blue);
+    color: var(--white);
+    border-radius: 6px;
+}
+
+.footer-input::placeholder,
+textarea::placeholder {
+    color: var(--white);
+}
+
+.footer-button {
+    flex: 1;
+    background-color: var(--light-blue);
+    color: var(--white);
+    border-radius: 6px;
+}
+
+.footer-button:hover {
+    background-color: var(--yellow);
+    color: var(--dark-blue);
+}
+
+.social-media {
+    display: flex;
+    flex-direction: column;
+}
+
+.socials-list {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-content: center;
+    justify-content: center;
+}
+
+.socials-text {
+    align-self: center;
+    color: var(--white);
+    padding: 20px 0;
+}
+
+.socials-icon {
+    width: 40px;
+    height: auto;
+}
+
+#copyright {
+    color: var(--light-blue);
+}
+
+.footer-donate {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.footer-donate-button {
+    background-color: var(--yellow);
+    color: var(--dark-blue);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.footer-donate-button:hover {
+    background-color: var(--light-blue);
+    color: var(--dark-blue);
+}
