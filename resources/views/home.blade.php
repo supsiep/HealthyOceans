@@ -42,9 +42,11 @@
     <p class="max-w-xl px-3 font-semibold text-[#003755] py-3">Our oceans give us life, let’s give something back.
         Together, we can protect marine life, restore ocean
         health, and secure a brighter future for generations to come.</p>
-    <div class="py-3 px-3">
-        <button class="bg-[#003755] px-3 py-2 text-[#fff] font-bold text-lg rounded-md">Join Our Mission →</button>
-    </div>
+    <a href="/campaigns/create" class="flex items-center">
+        <div class="py-3 px-3">
+            <button class="bg-[#003755] px-3 py-2 text-[#fff] font-bold text-lg rounded-md">Take action →</button>
+        </div>
+    </a>
 </div>
 
 <div class="bg-[#003755] text-white py-10 px-14 flex items-center justify-between gap-10">
@@ -57,9 +59,12 @@
         <p class="max-w-xl px-3 py-3 font-semibold">From cleaner waters to restored marine habitats, our work is making
             a difference. Together, we can
             reverse ocean decline.</p>
-        <div class="px-3 py-3">
-            <button class="bg-[#FCDA64] px-3 py-2 rounded-md text-[#003755] font-bold text-lg">Start action →</button>
-        </div>
+        <a href="/about" class="flex items-center">
+            <div class="px-3 py-3">
+                <button class="bg-[#FCDA64] px-3 py-2 rounded-md text-[#003755] font-bold text-lg">Read more →
+                </button>
+            </div>
+        </a>
     </div>
 
     <div class="flex-1 flex justify-end divide-x-2 divide-white/60">
@@ -92,7 +97,11 @@
                 <p class="text-[#01CBE1] uppercase font-semibold">Our communities</p>
                 <h1 class="text-3xl font-bold text-[#003755]">A Stronger Ocean.</h1>
             </div>
-            <button class="text-[#01CBE1] border-2 border-[#01CBE1] px-3 py-2 rounded-md text-lg font-semibold">Be Part of Our Community →</button>
+            <a href="/campaigns" class="flex items-center">
+                <button class="text-[#01CBE1] border-2 border-[#01CBE1] px-3 py-2 rounded-md text-lg font-semibold">
+                    View All Actions →
+                </button>
+            </a>
         </div>
 
         <div class="grid grid-cols-3 gap-6 px-3 py-3">
@@ -106,7 +115,7 @@
                             <p class="text-sm text-white">{{ $action['description'] }}</p>
                         </div>
                         <div class="flex justify-end mt-6 pr-5 ml-auto">
-                            <a href="" class="w-12 h-12  rounded-full bg-[#00C7D9] flex items-center justify-center">
+                            <a href="/campaigns" aria-label="View {{ $action['title'] }}" class="w-12 h-12  rounded-full bg-[#00C7D9] flex items-center justify-center">
                                 <span class="text-white text-4xl font-light leading-none">›</span>
                             </a>
                         </div>

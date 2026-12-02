@@ -8,17 +8,21 @@ class ThankYouController extends Controller
 {
     public function show(Request $request)
     {
-        $user =[
-            'name' => 'Guest',
-            'email' => 'guest@example.com'
+        $authUser = auth()->user();
+
+        $user = [
+            'name'  => $authUser?->name ?? 'Guest',
+            'email' => $authUser?->email ?? 'guest@example.com',
         ];
 
+        $latestDonation = $authUser?->donations()->latest()->first();
+
         $donation = [
-            'amount' => 25,
-            'type'   => 'One time',
-            'area'   => 'Pacific Ocean',
-            'date'   => now()->format('d-m-Y'),
-            'weight' => '15KG',
+            'amount'    => $latestDonation?->amount ?? 25,
+            'type'      => 'One time',
+            'area'      => 'Pacific Ocean',
+            'date'      => ($latestDonation?->created_at ?? now())->format('d-m-Y'),
+            'weight'    => '15KG',
             'donations' => '486',
         ];
 
