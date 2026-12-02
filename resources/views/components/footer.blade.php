@@ -3,12 +3,14 @@
 
         <div class="footer-nav">
             <div class="flex-1">
-                <img class="logo-img" src="{{ asset('Images/healthy-oceans-logo-blauw.png') }}" alt="logo">
+                <a href="/">
+                    <img class="logo-img" src="{{ asset('Images/healthy-oceans-logo-blauw.png') }}" alt="Logo of Healthy Oceans">
+                </a>
             </div>
             <ul class="footer-list flex-1">
-                <li><a class="footer-link" href="#">Home</a></li>
-                <li><a class="footer-link" href="#">About</a></li>
-                <li><a class="footer-link" href="#">Contact</a></li>
+                <li><a class="footer-link" href="/">Home</a></li>
+                <li><a class="footer-link" href="/about">About</a></li>
+                <li><a class="footer-link" href="/contact">Contact</a></li>
             </ul>
             <div class="flex-1"></div>
         </div>
@@ -26,13 +28,15 @@
             </div>
             <div class="social-media">
                 <ul class="socials-list">
-                    <li><a href="#"><img class="socials-icon" src="{{ asset('Images/facebook-icon.png') }}" alt="Facebook"></a></li>
-                    <li><a href="#"><img class="socials-icon" src="{{ asset('Images/linkedin-icon.png') }}" alt="Twitter"></a></li>
-                    <li><a href="#"><img class="socials-icon" src="{{ asset('Images/instagram-icon.png') }}" alt="Instagram"></a></li>
+                    <li><a href="https://www.facebook.com/"><img class="socials-icon" src="{{ asset('Images/facebook-icon.png') }}" alt="Facebook"></a></li>
+                    <li><a href="https://www.linkedin.com/"><img class="socials-icon" src="{{ asset('Images/linkedin-icon.png') }}" alt="LinkedIn"></a></li>
+                    <li><a href="https://www.instagram.com/"><img class="socials-icon" src="{{ asset('Images/instagram-icon.png') }}" alt="Instagram"></a></li>
                 </ul>
                 <p class="socials-text">Follow our socials!</p>
                 <div class="flex-1"></div>
+                <a href="/">
                 <p id="copyright">&copy; 2026 Healthy Oceans. All rights reserved.</p>
+                </a>
             </div>
             <div class="footer-donate">
                 <a class="footer-donate-button" href="/donate">Donate</a>
