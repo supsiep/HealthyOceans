@@ -9,6 +9,7 @@
     --light-blue: #01CBE1;
     --medium-blue: #59AEDD;
     --white: #ffffff;
+    --light-gray: #F3F3F3;
 
     /*--font-reading-text:'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji' ;*/
     /*--font-header1: 'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji';*/
@@ -24,7 +25,7 @@
 /*header styling*/
 header {
     position: relative;
-    width: 100vw;
+    width: 100%;
     background-color: var(--white);
     height: 10vh;
     overflow: hidden;
@@ -243,4 +244,92 @@ textarea::placeholder {
 .footer-donate-button:hover {
     background-color: var(--light-blue);
     color: var(--dark-blue);
+}
+
+/*profile*/
+.profile-data-section {
+    background-color: var(--light-gray);
+}
+
+.profile-content {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-self: center;
+    width: 60vw;
+    padding: 32px 0;
+}
+
+.profile-container {
+    display: flex;
+    gap: 32px;
+    margin: 32px 0;
+}
+
+.profile-info, .profile-data {
+    flex: 1;
+    min-width: 0;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 6px;
+}
+
+.profile-h3 {
+    color: var(--dark-blue);
+
+}
+
+.profile-text {
+    color: var(--dark-blue);
+}
+
+.input-label {
+    color: var(--dark-blue);
+    font-weight: bold;
+}
+
+.text-input {
+    background-color: var(--white);
+    border: 1px solid var(--dark-blue);
+    border-radius: 6px;
+}
+
+.primary-button {
+    background-color: var(--yellow);
+    color: var(--dark-blue);
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+.primary-button:hover {
+    background-color: var(--dark-blue);
+    color: var(--white);
+}
+
+.profile-h2 {
+    color: var(--dark-blue);
+    font-size: 48px;
+}
+
+.profile-span {
+    color: var(--light-blue);
+    font-size: 20px;
+}
+
+.donated-section {
+    background-color: var(--dark-blue);
+    padding: 100px 0;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.donated-h2 {
+    color: var(--white);
+    font-size: 32px;
+}
+
+.donated-p {
+    color: var(--yellow);
+    font-size: 128px;
 }
