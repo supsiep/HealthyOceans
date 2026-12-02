@@ -1,4 +1,4 @@
-<header>
+<header class="site-header">
     <img class="banner-img" src="{{ asset('Images/waveforbanner.png') }}" alt="Wave for banner">
 
     <div class="header-container">
@@ -9,7 +9,7 @@
 
             <nav class="header-nav">
                 <ul>
-                    <li><a class="link" href="/">community</a></li>
+                    <li><a class="link" href="/">Community</a></li>
                     <li><a class="link" href="/contact">Contact</a></li>
                     <li><a class="link" href="/about">About</a></li>
 
@@ -18,7 +18,7 @@
 
         <div class="header-actions">
             <a class="profile-button" href="/profile"><img class="profile-img" src="{{ asset('Images/profile-icon.png') }}" alt="profile icon"></a>
-            <a class="donate-button" href="/donate">Donate -></a>
+            <a class="donate-button" href="/donate">Donate →</a>
         </div>
     </div>
 </header>
