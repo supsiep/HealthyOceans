@@ -38,6 +38,13 @@
     background-color: #65CEEF;
 }
 
+.hero-content h1 {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    text-decoration: none;
+}
+
 /* -------------------- Main layout -------------------- */
 
 .community-layout {
