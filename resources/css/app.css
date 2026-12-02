@@ -75,7 +75,7 @@ a {
     color: var(--dark-blue);
 }
 
-h1 {
+.header-info h1 {
     padding: 0 0 0 3vw;
     color: var(--dark-blue);
     font-weight: bold;
