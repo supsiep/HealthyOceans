@@ -118,8 +118,7 @@ footer {
 
 .footer-container {
     width: 80vw;
-    align-self: center;
-    justify-self: center;
+    margin-inline: auto;
     padding: 32px 0;
 }
 

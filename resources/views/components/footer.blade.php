@@ -3,7 +3,7 @@
 
         <div class="footer-nav">
             <div class="flex-1">
-                <img class="logo-img" src="{{asset('images/healthy-oceans-logo-blauw.png')}}" alt="logo">
+                <img class="logo-img" src="{{ asset('Images/healthy-oceans-logo-blauw.png') }}" alt="logo">
             </div>
             <ul class="footer-list flex-1">
                 <li><a class="footer-link" href="#">Home</a></li>
@@ -26,9 +26,9 @@
             </div>
             <div class="social-media">
                 <ul class="socials-list">
-                    <li><a href="#"><img class="socials-icon" src="{{asset('images/facebook-icon.png')}}" alt="Facebook"></a></li>
-                    <li><a href="#"><img class="socials-icon" src="{{asset('images/linkedin-icon.png')}}" alt="Twitter"></a></li>
-                    <li><a href="#"><img class="socials-icon" src="{{asset('images/instagram-icon.png')}}" alt="Instagram"></a></li>
+                    <li><a href="#"><img class="socials-icon" src="{{ asset('Images/facebook-icon.png') }}" alt="Facebook"></a></li>
+                    <li><a href="#"><img class="socials-icon" src="{{ asset('Images/linkedin-icon.png') }}" alt="Twitter"></a></li>
+                    <li><a href="#"><img class="socials-icon" src="{{ asset('Images/instagram-icon.png') }}" alt="Instagram"></a></li>
                 </ul>
                 <p class="socials-text">Follow our socials!</p>
                 <div class="flex-1"></div>
