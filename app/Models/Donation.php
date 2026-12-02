@@ -7,19 +7,20 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable([
-    'user_id',
-    'campaign_id',
-    'amount',
-    'currency',
-    'purpose',
-    'status',
-    'payment_provider',
-    'payment_reference',
-    'paid_at',
-])]
 class Donation extends Model
 {
+    protected $fillable = [
+        'user_id',
+        'campaign_id',
+        'amount',
+        'currency',
+        'purpose',
+        'status',
+        'payment_provider',
+        'payment_reference',
+        'paid_at',
+    ];
+
     protected function casts(): array
     {
         return [

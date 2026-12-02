@@ -6,15 +6,16 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-#[Fillable([
-    'code',
-    'name',
-    'description',
-    'icon_path',
-    'is_active',
-])]
 class Badge extends Model
 {
+    protected $fillable = [
+        'code',
+        'name',
+        'description',
+        'icon_path',
+        'is_active',
+    ];
+
     protected function casts(): array
     {
         return [

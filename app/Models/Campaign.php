@@ -8,18 +8,19 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable([
-    'user_id',
-    'approved_by_user_id',
-    'title',
-    'description',
-    'goal_amount',
-    'status',
-    'approved_at',
-])]
 class Campaign extends Model
 {
     use SoftDeletes;
+
+    protected $fillable = [
+        'user_id',
+        'approved_by_user_id',
+        'title',
+        'description',
+        'goal_amount',
+        'status',
+        'approved_at',
+    ];
 
     protected function casts(): array
     {

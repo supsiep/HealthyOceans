@@ -14,18 +14,19 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use LogicException;
 
-#[Fillable([
-    'name',
-    'email',
-    'password',
-    'city',
-    'profile_completed_at',
-])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, SoftDeletes;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'city',
+        'profile_completed_at',
+    ];
 
     /**
      * Assign the regular user role when no role was explicitly assigned.
