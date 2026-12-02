@@ -74,7 +74,8 @@
                     <div class="p-5">
                         <div class="flex items-start justify-between gap-2">
                             <h2 class="text-lg font-semibold">
-                                <a href="{{ route('campaigns.show', $campaign) }}" class="hover:text-blue-700">
+                                <a href="{{ route('campaigns.show', $campaign) }}"
+                                   class="hover:text-blue-700">
                                     {{ $campaign->title }}
                                 </a>
                             </h2>
@@ -86,7 +87,7 @@
                                     </span>
                             @endif
                         </div>
-                        
+
                         @if ($campaign->description)
                             <p class="mt-2 text-sm leading-6 text-gray-600">
                                 {{ \Illuminate\Support\Str::limit($campaign->description, 150) }}

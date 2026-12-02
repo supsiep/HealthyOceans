@@ -82,7 +82,7 @@
                 </div>
             @endif
         </div>
-        
+
         @if ($campaign->media->isNotEmpty())
             <div class="grid gap-3 border-t border-gray-200 bg-gray-50 p-4 sm:grid-cols-2">
                 @foreach ($campaign->media as $media)
