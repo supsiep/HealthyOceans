@@ -32,6 +32,7 @@
 </head>
 <body class="font-sans">
 <x-header></x-header>
+<div class="w-full border-b-4 border-[#003755]"></div>
 
 <div class="aspect-[3000/600] w-full bg-cover bg-[center_35%] py-10 px-14"
      style="background-image: url('{{ asset('images/banner-home.png') }}')">
