@@ -138,7 +138,7 @@ footer {
     color: var(--white);
 }
 
-.footer-link:hover, .link:hover {
+.link.active, .footer-link.active, .header-info a.active h1 {
     text-decoration: underline;
 }
 
