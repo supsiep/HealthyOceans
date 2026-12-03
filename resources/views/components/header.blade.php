@@ -1,3 +1,13 @@
+
+
+<style>
+    .banner-img{
+        width: 500px;
+        margin-right: 30px;
+        opacity:70%;
+    }
+</style>
+
 <header class="site-header">
     <img class="banner-img" src="{{ asset('Images/waveforbanner.png') }}" alt="Wave for banner">
 
