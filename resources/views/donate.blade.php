@@ -7,7 +7,7 @@
     @vite('resources/css/app.css')
 </head>
 <body class="donation-page">
-<main class="donation-hero">
+<main class="donation-hero" style="--donation-background: url('{{ asset('walvis2.png') }}')">
     <h1>
         <span>Help Keep Our</span><br>Oceans Healthy.</h1>
 
