@@ -19,6 +19,12 @@ class Donation extends Model
         'payment_provider',
         'payment_reference',
         'paid_at',
+        'donor_first_name',
+        'donor_last_name',
+        'donor_email',
+        'is_anonymous',
+        'frequency',
+        'message',
     ];
 
     protected function casts(): array
