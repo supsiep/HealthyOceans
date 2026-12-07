@@ -7,7 +7,7 @@
 
     <title>{{ config('app.name', 'Healthy Oceans') }}</title>
 
-    @vite(['resources/css/app.css', 'resources/css/community.css'])
+    @vite(['resources/css/app.css', 'resources/css/community.css', 'resources/js/community-test.js'])
 </head>
 
 <body class="">
@@ -87,11 +87,13 @@
                         <button class="sort-button">Latest</button>
                         <button class="sort-button">Most Liked</button>
                     </div>
+
+                    <div id="posts-list"></div>
                 </main>
             </div>
         </section>
     </main>
     <x-footer></x-footer>
-    <script src="{{ asset('js/community-test.js') }}"></script>
 </body>
+
 </html>
