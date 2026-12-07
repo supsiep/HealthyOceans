@@ -10,7 +10,8 @@
 <x-header></x-header>
 <div class="w-full border-b-4 border-[#003755]"></div>
 
-<main class="donation-hero" style="--donation-background: url('{{ asset('walvis2.png') }}')">
+<main>
+    <section class="donation-hero" style="--donation-background: url('{{ asset('walvis2.png') }}')">
     <h1>
         <span>Help Keep Our</span><br>Oceans Healthy.</h1>
 
@@ -99,6 +100,7 @@
             </div>
         </div>
     </form>
+    </section>
 </main>
 
 <x-footer></x-footer>
