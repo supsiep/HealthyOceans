@@ -16,8 +16,12 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
+        $user = $request->user();
+        $totalDonations = $user->donations()->paid()->sum('amount');
+
         return view('profile.edit', [
             'user' => $request->user(),
+            'totalDonations' => $totalDonations,
         ]);
     }
 

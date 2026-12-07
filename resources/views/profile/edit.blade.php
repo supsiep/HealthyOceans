@@ -54,7 +54,7 @@
     </section>
     <section class="donated-section">
         <h2 class="donated-h2">you donated</h2>
-        <p class="donated-p">323278</p>
+        <p class="donated-p">{{number_format($totalDonations, 2, ',', ' ')}} euro</p>
     </section>
     <section class="subscription-section">
         <div class="profile-content">
