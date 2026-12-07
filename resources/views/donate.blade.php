@@ -15,7 +15,23 @@
         <br>marine habitats to reducing ocean pollution
         <br>and protecting marine</p>
 
-    <form id="donation-form">
+    @if(session('success'))
+        <p role="status">{{session('success')}}</p>
+    @endif
+
+    @if ($errors->any)
+        <div role="alert">
+            <p>Please check the form:</p>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form id="donation-form" action="{{route ('donations.store')}}" method="POST">
+        @csrf
 
         <fieldset aria-label="Donation frequency">
             <label>
@@ -45,7 +61,7 @@
         </div>
 
         <label for="amount">Donation amount (€)</label>
-        <input id="amount" type="number" min="1" step="1">
+        <input id="amount" name="amount" type="number" min="1" step="0.01" required>
 
         <label for="donate-area"> Donation area</label>
         <select id="area" name="area" required>
@@ -74,7 +90,7 @@
                 <button type="submit">Donate</button>
 
                 <label class="anonymous-toggle">
-                    <input id="anonymous" name="anonymous" type="checkbox">
+                    <input id="anonymous" name="anonymous" type="checkbox" value="1">
                     Donate anonymously
                 </label>
             </div>
@@ -95,12 +111,6 @@
         });
     });
 
-    document.getElementById('donation-form').addEventListener('submit', function (event){
-        event.preventDefault();
-
-        const amount = document.getElementById('amount').value;
-        console.log('Donation amount:', amount);
-    });
 </script>
 </body>
 </html>

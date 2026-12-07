@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ThankYouController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\DonationController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/thank-you', [ThankYouController::class, 'show'])->name('thank-you');
@@ -20,7 +21,10 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/donate', function (){
     return view('donate');
-});
+})->name('donate');
+
+Route::post('/donate', [DonationController::class, 'store'])
+    ->name('donations.store');
 
 require __DIR__.'/auth.php';
 
