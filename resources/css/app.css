@@ -23,7 +23,7 @@
 }
 
 /*header styling*/
-header {
+.site-header {
     position: relative;
     width: 100%;
     background-color: var(--white);
@@ -66,27 +66,28 @@ header {
     width: 50px;
 }
 
-ul {
+/* :where() houdt de specificity laag, zodat classes als .donate-button en .footer-list kunnen overschrijven */
+:where(.site-header, footer) ul {
     display: flex;
     flex-direction: row;
     gap: 54px;
 }
 
-a {
+:where(.site-header, footer) a {
     color: var(--dark-blue);
 }
 
-h1 {
+.header-info h1 {
     padding: 0 0 0 3vw;
     color: var(--dark-blue);
     font-weight: bold;
-    text-decoration: underline;
 }
 
 .donate-button {
     padding: 10px 20px;
     background-color: var(--dark-blue);
     color: var(--white);
+    font-weight: 700;
     text-decoration: none;
     border-radius: 6px;
 }
@@ -138,11 +139,15 @@ footer {
     color: var(--white);
 }
 
-.footer-link:hover, .link:hover {
+.link.active, .footer-link.active, .header-info a.active h1 {
     text-decoration: underline;
 }
 
-hr {
+.header-container .link, .footer-container .footer-link, .footer-donate-button{
+    font-weight: 700;
+}
+
+footer hr {
     border: 0;
     border-top: 2px solid var(--light-blue);
     margin: 32px 0;
@@ -159,7 +164,7 @@ hr {
     flex-direction: column;
 }
 
-h4 {
+footer h4 {
     color: var(--white);
     font-size: 20px;
 }
@@ -183,7 +188,7 @@ h4 {
 }
 
 .footer-input::placeholder,
-textarea::placeholder {
+footer textarea::placeholder {
     color: var(--white);
 }
 
