@@ -275,8 +275,8 @@ textarea::placeholder {
 }
 
 .profile-h3 {
-    color: var(--dark-blue);
-
+    color: var(--light-blue);
+    font-size: 1.2rem;
 }
 
 .profile-text {
@@ -332,4 +332,51 @@ textarea::placeholder {
 .donated-p {
     color: var(--yellow);
     font-size: 128px;
+}
+
+.subscription-section {
+    background-color: var(--light-gray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.subscription-info, .subscription-actions {
+    background-color: var(--white);
+    padding: 20px;
+    flex: 1;
+}
+
+.subscription-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.vertical-line {
+    width: 3px;
+    height: 70%;
+    border: none;
+    background-color: var(--light-blue);
+}
+
+.profile-nav {
+    background-color: var(--yellow);
+    color: var(--dark-blue);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin: 20px 0;
+}
+
+.profile-nav:hover {
+    background-color: var(--dark-blue);
+    color: var(--white);
+}
+
+.subscription-action-component {
+    display: flex;
+    flex-direction: column;
 }
