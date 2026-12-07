@@ -7,6 +7,9 @@
     @vite('resources/css/app.css')
 </head>
 <body class="donation-page">
+<x-header></x-header>
+<div class="w-full border-b-4 border-[#003755]"></div>
+
 <main class="donation-hero" style="--donation-background: url('{{ asset('walvis2.png') }}')">
     <h1>
         <span>Help Keep Our</span><br>Oceans Healthy.</h1>
@@ -97,6 +100,8 @@
         </div>
     </form>
 </main>
+
+<x-footer></x-footer>
 
 <script>
     const anonymousCheckbox = document.getElementById('anonymous');
