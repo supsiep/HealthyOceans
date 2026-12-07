@@ -2,245 +2,250 @@
 @tailwind components;
 @tailwind utilities;
 
+/*variables*/
+:root {
+    --dark-blue: #003755;
+    --yellow: #FCDA64;
+    --light-blue: #01CBE1;
+    --medium-blue: #59AEDD;
+    --white: #ffffff;
 
-@font-face {
-    font-family: "Figtree";
-    src: url("../fonts/Figtree/Figtree-VariableFont_wght.ttf") format("truetype");
-    font-weight: 100 900;
-    font-display: swap;
+    /*--font-reading-text:'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji' ;*/
+    /*--font-header1: 'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji';*/
+    /*--font-header2:'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji';*/
+    /*--font-header3:'Figtree, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji';*/
 }
 
-@font-face {
-    font-family: "Proxima Nova";
-    src: url("../fonts/ProximaNova/ProximaNovaRegular/ProximaNovaRegular.woff") format("woff");
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Proxima Nova";
-    src: url("../fonts/ProximaNova/ProximaNovaBold/ProximaNovaBold.woff") format("woff");
-    font-weight: 700;
-    font-display: swap;
-}
-
-.donation-page {
-    min-height: 100vh;
-    margin: 0;
-    color: #003b58;
-    font-family: "Figtree", sans-serif;
-    font-size: 20px;
-    background-image: url("/public/walvis2.png");
-    background-position: center 20%;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-
-.donation-hero {
-    margin-top: 200px;
-    margin-left: 45px;
+/*global syling*/
+* {
     box-sizing: border-box;
-    min-height: 100vh;
-    padding: 32px clamp(24px, 5.5vw, 80px) 48px;
 }
 
-.donation-page h1 {
-
-    font-family: "Proxima Nova", sans-serif;
-    font-size: 64px;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.donation-page h1 span {
-    color: #65D1FF;
-}
-
-.donation-page p {
-    font-weight:520;
-    margin-top: 20px;
-    margin-bottom: 35px;
-    line-height: 1.25;
-}
-
-
-#donation-form {
-    display: grid;
-    gap: 12px;
-    max-width: 720px;
-}
-
-#donor-details {
-    display: grid;
-    gap: 8px;
-}
-
-#donation-form input:not([type="checkbox"]):not([type="radio"]),
-#donation-form select,
-#donation-form textarea {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #7b9dad;
-    border-radius: 4px;
-    font: inherit;
-}
-#donation-form textarea {
-    min-height: 80px;
-    resize: vertical;
-}
-
-#donation-form fieldset{
-    display: flex;
-    width: 350px;
-    max-width: 100%;
-    padding: 0;
-    border: 1px solid #7b9dad;
-    border-radius: 4px;
+/*header styling*/
+.site-header {
+    position: relative;
+    width: 100vw;
+    background-color: var(--white);
+    height: 10vh;
     overflow: hidden;
-    margin-top: 10px;
-    margin-bottom: 10px;
+    align-content: center;
 }
 
-#donation-form fieldset label{
-    position: relative;
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0;
-    gap: 6px;
-    padding: 8px 12px;
-    cursor: pointer;
-}
-
-#donation-form fieldset input[type="radio"]{
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-}
-
-#donation-form fieldset label:has(input:checked){
-    color:white;
-    background: #003b58;
-}
-
-#donation-form fieldset label:has(input:focus-visible){
-    outline: 2px solid #003b58;
-    outline-offset: -2px;
-}
-
-#donation-form button {
-    justify-self: start;
-    padding: 10px 18px;
-    border: 0;
-    border-radius: 4px;
-    color: #003b58;
-    background: #FCDA64;
-    font:inherit;
-    cursor: pointer;
-}
-
-#donation-form button:hover{
-    background: #e3c13c;
-}
-
-.donation-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.anonymous-toggle {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 12px;
-    border: 1px solid #7b9dad;
-    border-radius: 4px;
-    cursor: pointer;
-}
-.anonymous-toggle input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-}
-
-.anonymous-toggle:has(input:checked) {
-    color: white;
-    background: #003b58;
-}
-
-.anonymous-toggle:has(input:focus-visible) {
-    outline: 2px solid #003b58;
-    outline-offset: 2px;
-}
-
-#donor-details[hidden]{
-    display: none;
-}
-
-.name-fields {
+.header-container {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.payment-and-actions {
-    display: flex;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    padding: 0 20px;
+    z-index: 1;
 }
 
-.payment-methods p {
-    margin: 0 0 8px;
-}
-
-.payment-icons {
+.header-info {
     display: flex;
-    align-items: center;
-    gap: 16px;
+    grid-column: 1;
+    z-index: 3;
 }
 
-.payment-icons img {
-    display: block;
-    width: auto;
-    height: 30px;
-    max-width: 76px;
-    object-fit: contain;
+.header-nav {
+    grid-column: 2;
+    justify-content: center;
+    z-index: 3;
 }
 
-.donation-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-@media (max-width: 600px) {
-    .payment-and-actions {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-.payment-methods p {
-    margin: 12px 0 8px;
-}
-
-.payment-icons{
+.header-actions {
+    grid-column: 3;
+    justify-self: end;
+    z-index: 3;
     display: flex;
     align-items: center;
     gap: 20px;
 }
 
-.payment-icons img{
-    display: block;
-    width: auto;
-    height: 60px;
-    max-width: 85px;
-    object-fit: contain;
+.logo-img {
+    height: auto;
+    width: 50px;
+}
+
+/* :where() houdt de specificity laag, zodat classes als .donate-button en .footer-list kunnen overschrijven */
+:where(.site-header, footer) ul {
+    display: flex;
+    flex-direction: row;
+    gap: 54px;
+}
+
+:where(.site-header, footer) a {
+    color: var(--dark-blue);
+}
+
+.header-info h1 {
+    padding: 0 0 0 3vw;
+    color: var(--dark-blue);
+    font-weight: bold;
+}
+
+.donate-button {
+    padding: 10px 20px;
+    background-color: var(--dark-blue);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+}
+
+.profile-img {
+    width: 46px;
+    height: auto;
+}
+
+.banner-img {
+    position: absolute;
+    right: 20px;
+    top: 0;
+    transform: translate(+10%, -65%);
+    width: 50vw;
+    height: auto;
+    z-index: 2;
+}
+
+/*footer*/
+footer {
+    background-color: var(--dark-blue);
+    /*height: 30vh;*/
+}
+
+.footer-container {
+    width: 80vw;
+    margin-inline: auto;
+    padding: 32px 0;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+}
+
+.footer-list {
+    align-content: center;
+    justify-content: center;
+    /*width: 80vw;*/
+}
+
+.footer-link {
+    color: var(--white);
+}
+
+.link.active, .footer-link.active, .header-info a.active h1 {
+    text-decoration: underline;
+}
+
+.header-container .link, .footer-container .footer-link, .footer-donate-button{
+    font-weight: 700;
+}
+
+footer hr {
+    border: 0;
+    border-top: 2px solid var(--light-blue);
+    margin: 32px 0;
+}
+
+.footer-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 84px;
+}
+
+.newsletter {
+    display: flex;
+    flex-direction: column;
+}
+
+footer h4 {
+    color: var(--white);
+    font-size: 20px;
+}
+
+.footer-text {
+    color: var(--white);
+    padding: 20px 0;
+}
+
+.footer-form {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-input {
+    flex: 2;
+    background-color: var(--dark-blue);
+    border: 1px solid var(--light-blue);
+    color: var(--white);
+    border-radius: 6px;
+}
+
+.footer-input::placeholder,
+footer textarea::placeholder {
+    color: var(--white);
+}
+
+.footer-button {
+    flex: 1;
+    background-color: var(--light-blue);
+    color: var(--white);
+    border-radius: 6px;
+}
+
+.footer-button:hover {
+    background-color: var(--yellow);
+    color: var(--dark-blue);
+}
+
+.social-media {
+    display: flex;
+    flex-direction: column;
+}
+
+.socials-list {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-content: center;
+    justify-content: center;
+}
+
+.socials-text {
+    align-self: center;
+    color: var(--white);
+    padding: 20px 0;
+}
+
+.socials-icon {
+    width: 40px;
+    height: auto;
+}
+
+#copyright {
+    color: var(--light-blue);
+}
+
+.footer-donate {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.footer-donate-button {
+    background-color: var(--yellow);
+    color: var(--dark-blue);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.footer-donate-button:hover {
+    background-color: var(--light-blue);
+    color: var(--dark-blue);
 }
