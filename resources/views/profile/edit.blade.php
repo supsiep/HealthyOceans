@@ -16,7 +16,7 @@
         <div class="profile-content">
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <h2 class="profile-h2">Your top 3 actions</h2>
-                <a class="profile-nav" href="">View all your actions</a>
+                <a class="profile-nav" href="{{route('profile.actions')}}">View all your actions</a>
             </div>
 
             <div class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

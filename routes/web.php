@@ -17,6 +17,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/profile/actions', [ProfileController::class, 'actions'])->name('profile.actions');
 });
 
 Route::get('/donate', function (){
@@ -42,5 +43,7 @@ Route::middleware('auth')->group(function () {
 Route::get('/campaigns/{campaign}', [\App\Http\Controllers\CampaignController::class, 'show'])
     ->whereNumber('campaign')
     ->name('campaigns.show');
+
+
 
 require __DIR__ . '/auth.php';

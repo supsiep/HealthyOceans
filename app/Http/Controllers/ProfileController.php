@@ -63,4 +63,16 @@ class ProfileController extends Controller
 
         return Redirect::to('/');
     }
+
+    /**
+     * Display the user's actions.
+     */
+    public function actions()
+    {
+        $user = Auth::user();
+
+        return view('profile.actions', [
+            'user' => $user,
+        ]);
+    }
 }
