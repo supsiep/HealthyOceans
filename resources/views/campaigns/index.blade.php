@@ -1,3 +1,4 @@
+@use('App\Enums\CampaignStatus')
 <!DOCTYPE html>
 <html lang="en">
 
@@ -94,16 +95,11 @@
                         $displayVersion = $campaign->currentVersion ?? $campaign->latestVersion;
                         $media = $displayVersion?->media->first();
 
-                        $goal = (float) ($campaign->goal_amount ?? 0);
-                        $raised = (float) ($campaign->raised_amount ?? 0);
-                        $progress = 0;
+                        $goal = (float) $campaign->goal_amount;
+                        $raised = (float) $campaign->raised_amount;
+                        $progress = $campaign->donationProgress();
 
-                        if ($campaign->allows_donations && $goal > 0) {
-                            $progress = min(100, ($raised / $goal) * 100);
-                        }
-
-                        $isOwner = auth()->check()
-                            && (int) $campaign->user_id === (int) auth()->id();
+                        $isOwner = $campaign->isOwnedBy(auth()->user());
                     @endphp
 
                     <article class="overflow-hidden rounded-md bg-[#003755] pb-5">
@@ -111,16 +107,16 @@
                         <!-- Campaign media -->
                         @if ($media)
                             <div class="h-52">
-                                @if ($media->media_type === 'image')
+                                @if ($media->isImage())
                                     <img
-                                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path) }}"
+                                        src="{{ $media->url }}"
                                         alt="Image by {{ $campaign->title }}"
                                         class="h-full w-full object-cover"
                                     >
                                 @else
                                     <video muted playsinline preload="metadata" class="h-full w-full bg-black object-contain">
                                         <source
-                                            src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path) }}"
+                                            src="{{ $media->url }}"
                                             type="{{ $media->mime_type }}"
                                         >
                                         Your browser cannot play this video.
@@ -147,9 +143,9 @@
                                     <span class="shrink-0 rounded bg-[#FCDA64] px-2 py-1 text-xs font-medium text-[#003755]">
                                         Changes under review
                                     </span>
-                                @elseif ($campaign->status !== 'approved')
+                                @elseif ($campaign->status !== CampaignStatus::Approved)
                                     <span class="shrink-0 rounded bg-[#FCDA64] px-2 py-1 text-xs font-medium text-[#003755]">
-                                        {{ $campaign->status === 'pending_review' ? 'Under review' : ucfirst(str_replace('_', ' ', $campaign->status)) }}
+                                        {{ $campaign->status->label() }}
                                     </span>
                                 @endif
                             </div>

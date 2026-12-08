@@ -2,27 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class ThankYouController extends Controller
 {
-    public function show(Request $request)
+    public function show(): View
     {
         $authUser = auth()->user();
 
         $user = [
-            'name'  => $authUser?->name ?? 'Guest',
+            'name' => $authUser?->name ?? 'Guest',
             'email' => $authUser?->email ?? 'guest@example.com',
         ];
 
         $latestDonation = $authUser?->donations()->latest()->first();
 
         $donation = [
-            'amount'    => $latestDonation?->amount ?? 25,
-            'type'      => 'One time',
-            'area'      => 'Pacific Ocean',
-            'date'      => ($latestDonation?->created_at ?? now())->format('d-m-Y'),
-            'weight'    => '15KG',
+            'amount' => $latestDonation?->amount ?? 25,
+            'type' => 'One time',
+            'area' => 'Pacific Ocean',
+            'date' => ($latestDonation?->created_at ?? now())->format('d-m-Y'),
+            'weight' => '15KG',
             'donations' => '486',
         ];
 

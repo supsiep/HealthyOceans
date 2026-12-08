@@ -31,7 +31,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Geef nieuwe gebruikers automatisch de standaardrol 'user'.
+     * Give new users the default "user" role.
      */
     protected static function booted(): void
     {
@@ -41,12 +41,12 @@ class User extends Authenticatable
             }
 
             $userRoleId = Role::query()
-                ->where('name', 'user')
+                ->where('name', Role::USER)
                 ->value('id');
 
             if ($userRoleId === null) {
                 throw new LogicException(
-                    'De standaardrol "user" bestaat niet. Voer eerst de RoleSeeder uit.'
+                    'The default role "user" does not exist. Run the RoleSeeder first.'
                 );
             }
 
@@ -63,22 +63,26 @@ class User extends Authenticatable
         ];
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->role?->name === Role::ADMIN;
+    }
+
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
     }
 
-    // Campagnes die deze gebruiker zelf heeft aangemaakt.
+    /** Campaigns this user created. */
     public function campaigns(): HasMany
     {
         return $this->hasMany(Campaign::class);
     }
 
-    // Campagnes waaraan deze gebruiker deelneemt.
+    /** Campaigns this user participates in (via the `campaign_user` pivot table). */
     public function joinedCampaigns(): BelongsToMany
     {
-        return $this->belongsToMany(Campaign::class, 'campaign_user', 'user_id', 'campaign_id')
-            ->withTimestamps();
+        return $this->belongsToMany(Campaign::class)->withTimestamps();
     }
 
     public function donations(): HasMany
@@ -86,6 +90,7 @@ class User extends Authenticatable
         return $this->hasMany(Donation::class);
     }
 
+    /** Campaigns this user approved as an administrator. */
     public function approvedCampaigns(): HasMany
     {
         return $this->hasMany(Campaign::class, 'approved_by_user_id');
@@ -97,7 +102,7 @@ class User extends Authenticatable
             ->withPivot(['awarded_by_user_id', 'awarded_at']);
     }
 
-    /** Badges die deze gebruiker handmatig aan anderen heeft toegekend. */
+    /** Badges this user manually awarded to others. */
     public function badgesAwarded(): BelongsToMany
     {
         return $this->belongsToMany(Badge::class, 'user_badges', 'awarded_by_user_id', 'badge_id')

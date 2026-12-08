@@ -6,71 +6,60 @@ use App\Models\Campaign;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class CampaignParticipantController extends Controller
 {
     /**
-     * Meld de ingelogde gebruiker aan voor een campagne.
+     * Register the logged-in user for a campaign.
      */
     public function store(Request $request, Campaign $campaign): RedirectResponse
     {
-        // Alleen goedgekeurde campagnes zijn open voor deelnemers.
-        abort_unless($campaign->status === 'approved', 404);
+        abort_unless($campaign->isPublished(), 404);
+        abort_unless($campaign->allows_participation, 403);
 
         $user = $request->user();
 
-        // De eigenaar hoeft zich niet als deelnemer aan te melden.
-        if ((int) $campaign->user_id === (int) $user->id) {
+        if ($campaign->isOwnedBy($user)) {
             return redirect()
                 ->route('campaigns.show', $campaign)
-                ->with('error', 'Je bent de eigenaar van deze actie en kunt je niet als deelnemer aanmelden.');
+                ->with('error', 'You created this action and do not need to join it.');
         }
 
-        // Controleer of de gebruiker al is aangemeld.
-        $alreadyJoined = $campaign->participants()
-            ->where('users.id', $user->id)
-            ->exists();
+        // Nothing is attached when the user has already joined.
+        $changes = $campaign->participants()->syncWithoutDetaching([$user->getKey()]);
 
-        if ($alreadyJoined) {
-            return redirect()
-                ->route('campaigns.show', $campaign)
-                ->with('status', 'Je bent al aangemeld voor deze actie.');
-        }
-
-        // Koppel de gebruiker aan de campagne.
-        $user->joinedCampaigns()->attach($campaign->id);
+        $message = $changes['attached'] === []
+            ? 'You have already joined this action.'
+            : 'You have successfully joined this action!';
 
         return redirect()
             ->route('campaigns.show', $campaign)
-            ->with('status', 'Je bent aangemeld voor deze actie!');
+            ->with('status', $message);
     }
 
     /**
-     * Verwijder een deelnemer uit de campagne.
-     * Alleen de eigenaar van de campagne mag dit doen.
+     * Remove a participant from a campaign.
+     * Participants can leave themselves, and the campaign owner can remove participants.
      */
-    public function destroy(
-        Request $request,
-        Campaign $campaign,
-        User $participant
-    ): RedirectResponse {
-        $user = $request->user();
+    public function destroy(Request $request, Campaign $campaign, User $participant): RedirectResponse
+    {
+        Gate::authorize('removeParticipant', [$campaign, $participant]);
 
-        // Controleer of de ingelogde gebruiker de eigenaar is.
-        abort_unless((int) $campaign->user_id === (int) $user->id, 403);
+        abort_unless(
+            $campaign->participants()->whereKey($participant->getKey())->exists(),
+            404
+        );
 
-        // Controleer of deze gebruiker daadwerkelijk deelnemer is.
-        $isParticipant = $campaign->participants()
-            ->where('users.id', $participant->id)
-            ->exists();
+        // Only the pivot row is removed. The user account is untouched.
+        $campaign->participants()->detach($participant->getKey());
 
-        abort_unless($isParticipant, 404);
-
-        // Verwijder alleen de koppeling. Het gebruikersaccount blijft bestaan.
-        $campaign->participants()->detach($participant->id);
+        $message = $participant->is($request->user())
+            ? 'You have left this action.'
+            : ($participant->name ?: 'The participant').' has been removed from this action.';
 
         return redirect()
             ->route('campaigns.show', $campaign)
-            ->with('status', $participant->name . ' is uit de actie verwijderd.');
+            ->with('status', $message);
     }
 }

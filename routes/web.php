@@ -1,134 +1,84 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\ThankYouController;
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\CampaignVersionController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CampaignParticipantController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ThankYouController;
+use Illuminate\Support\Facades\Route;
 
+/*
+|--------------------------------------------------------------------------
+| Public routes
+|--------------------------------------------------------------------------
+*/
 
-// ========================================
-// PUBLIC ROUTES
-// ========================================
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/thank-you', [ThankYouController::class, 'show'])->name('thank-you');
 
-// Homepage
-Route::get('/', [HomeController::class, 'index'])
-    ->name('home');
+/*
+|--------------------------------------------------------------------------
+| Campaigns
+|--------------------------------------------------------------------------
+| The authenticated routes are registered first on purpose: they include
+| /campaigns/create, which must not be matched by /campaigns/{campaign}.
+*/
 
-// Thank you page
-Route::get('/thank-you', [ThankYouController::class, 'show'])
-    ->name('thank-you');
+Route::resource('campaigns', CampaignController::class)
+    ->except(['index', 'show'])
+    ->middleware('auth');
 
-// Show all campaigns
-Route::get('/campaigns', [CampaignController::class, 'index'])
-    ->name('campaigns.index');
+Route::resource('campaigns', CampaignController::class)
+    ->only(['index', 'show']);
 
-// Show campaign details
-Route::get('/campaigns/{campaign}', [CampaignController::class, 'show'])
-    ->whereNumber('campaign')
-    ->name('campaigns.show');
-
-
-// ========================================
-// AUTHENTICATED ROUTES
-// ========================================
+/*
+|--------------------------------------------------------------------------
+| Authenticated routes
+|--------------------------------------------------------------------------
+*/
 
 Route::middleware('auth')->group(function () {
-
-    // ------------------------------------
-    // DASHBOARD
-    // ------------------------------------
-
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })
+    Route::view('/dashboard', 'dashboard')
         ->middleware('verified')
         ->name('dashboard');
 
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // ------------------------------------
-    // PROFILE
-    // ------------------------------------
-
-    Route::get('/profile', [ProfileController::class, 'edit'])
-        ->name('profile.edit');
-
-    Route::patch('/profile', [ProfileController::class, 'update'])
-        ->name('profile.update');
-
-    Route::delete('/profile', [ProfileController::class, 'destroy'])
-        ->name('profile.destroy');
-
-
-    // ------------------------------------
-    // CAMPAIGNS
-    // ------------------------------------
-
-    // Create a new campaign
-    Route::get('/campaigns/create', [CampaignController::class, 'create'])
-        ->name('campaigns.create');
-
-    // Store a new campaign
-    Route::post('/campaigns', [CampaignController::class, 'store'])
-        ->name('campaigns.store');
-
-    // Edit an existing campaign
-    Route::get('/campaigns/{campaign}/edit', [CampaignController::class, 'edit'])
-        ->whereNumber('campaign')
-        ->name('campaigns.edit');
-
-    // Submit an edited campaign for review
-    Route::put('/campaigns/{campaign}', [CampaignController::class, 'update'])
-        ->whereNumber('campaign')
-        ->name('campaigns.update');
-
-    // Remove a campaign
-    Route::delete('/campaigns/{campaign}', [CampaignController::class, 'destroy'])
-        ->whereNumber('campaign')
-        ->name('campaigns.destroy');
-
-
-    // ------------------------------------
-    // CAMPAIGN PARTICIPATION
-    // ------------------------------------
-
-    // Join a campaign
-    Route::post('/campaigns/{campaign}/participants', [CampaignParticipantController::class, 'store'])
-        ->whereNumber('campaign')
-        ->name('campaigns.participants.store');
-
-    // Leave a campaign
-    Route::delete('/campaigns/{campaign}/participants/{participant}', [CampaignParticipantController::class, 'destroy'])
-        ->whereNumber('campaign')
-        ->whereNumber('participant')
-        ->name('campaigns.participants.destroy');
-
-
-    // ------------------------------------
-    // CAMPAIGN VERSION APPROVAL
-    // ------------------------------------
-
-    // Show campaigns waiting for approval
-    Route::get('/admin/campaign-versions/pending', [CampaignController::class, 'pendingVersions'])
-        ->name('admin.campaigns.pending');
-
-    // Approve a campaign version
-    Route::post('/admin/campaign-versions/{version}/approve', [CampaignController::class, 'approveVersion'])
-        ->whereNumber('version')
-        ->name('admin.campaign-versions.approve');
-
-    // Reject a campaign version
-    Route::post('/admin/campaign-versions/{version}/reject', [CampaignController::class, 'rejectVersion'])
-        ->whereNumber('version')
-        ->name('admin.campaign-versions.reject');
-
+    // Joining and leaving a campaign
+    Route::resource('campaigns.participants', CampaignParticipantController::class)
+        ->only(['store', 'destroy']);
 });
 
+/*
+|--------------------------------------------------------------------------
+| Administrator routes
+|--------------------------------------------------------------------------
+*/
 
-// ========================================
-// BREEZE AUTHENTICATION ROUTES
-// ========================================
+Route::middleware(['auth', 'can:review-campaigns'])
+    ->prefix('admin/campaign-versions')
+    ->controller(CampaignVersionController::class)
+    ->group(function () {
+        Route::get('pending', 'pending')
+            ->name('admin.campaigns.pending');
 
-require __DIR__ . '/auth.php';
+        Route::post('{version}/approve', 'approve')
+            ->whereNumber('version')
+            ->name('admin.campaign-versions.approve');
+
+        Route::post('{version}/reject', 'reject')
+            ->whereNumber('version')
+            ->name('admin.campaign-versions.reject');
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Breeze authentication routes
+|--------------------------------------------------------------------------
+*/
+
+require __DIR__.'/auth.php';

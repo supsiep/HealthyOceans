@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+@use('App\Enums\CampaignStatus')
+    <!DOCTYPE html>
 <html lang="nl">
 
 <head>
@@ -124,16 +125,9 @@
 <div class="w-full border-b-4 border-[#003755]"></div>
 
 @php
-    $goal = (float) ($campaign->goal_amount ?? 0);
-    $raised = (float) ($campaign->raised_amount ?? 0);
-    $progress = 0;
-
-    if ($campaign->allows_donations && $goal > 0) {
-        $progress = min(100, ($raised / $goal) * 100);
-    }
-
-    $isOwner = auth()->check()
-        && (int) $campaign->user_id === (int) auth()->id();
+    $goal = (float) $campaign->goal_amount;
+    $raised = (float) $campaign->raised_amount;
+    $progress = $campaign->donationProgress();
 @endphp
 
 <main class="hero-image">
@@ -143,6 +137,18 @@
             ← Back to all actions
         </a>
     </div>
+
+    @if (session('status'))
+        <div class="mb-6 rounded-md border border-green-200 bg-green-50 p-4 text-sm text-green-800" role="status">
+            {{ session('status') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="mb-6 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+            {{ session('error') }}
+        </div>
+    @endif
 
     <div class="mb-7">
         <h1 class="text-4xl font-bold text-[#003755] sm:text-5xl">
@@ -175,13 +181,14 @@
         <!-- Current campaign status -->
         @if ($isOwner && $campaign->pendingVersion && $campaign->current_version_id !== null)
             <div class="mt-4 rounded-md border border-[#65D1FF] bg-white/80 p-4 text-sm">
-                Your updated version is waiting for approval. Visitors will continue to see the last approved version until your changes are approved.
+                Your updated version is waiting for approval. Visitors will continue to see the last approved version
+                until your changes are approved.
             </div>
-        @elseif ($campaign->status === 'pending_review')
+        @elseif ($campaign->status === CampaignStatus::PendingReview)
             <span class="mt-4 inline-block rounded bg-[#FCDA64] px-3 py-1 text-sm font-semibold text-[#003755]">
                 Awaiting initial approval
             </span>
-        @elseif ($campaign->status === 'rejected')
+        @elseif ($campaign->status === CampaignStatus::Rejected)
             <span class="mt-4 inline-block rounded bg-red-100 px-3 py-1 text-sm font-semibold text-red-800">
                 This action needs changes before it can be approved
             </span>
@@ -208,6 +215,88 @@
             <p class="mt-3 text-right text-sm text-[#003755]">
                 {{ number_format($progress, 1, ',', '.') }}% of the goal reached
             </p>
+        </div>
+    @endif
+
+    <!-- Campaign action buttons -->
+    @if ($campaign->current_version_id !== null)
+        <div class="mb-12 flex flex-wrap gap-4">
+
+            <!-- Donation button -->
+            @if ($campaign->allows_donations)
+                @auth
+                    <button
+                        type="button"
+                        disabled
+                        title="Donation functionality is not available yet"
+                        class="cursor-not-allowed rounded-md bg-[#FCDA64] px-6 py-3 text-sm font-bold text-[#003755] opacity-80"
+                    >
+                        Donate to this action
+                    </button>
+                @else
+                    <a
+                        href="{{ route('login') }}"
+                        class="rounded-md bg-[#FCDA64] px-6 py-3 text-sm font-bold text-[#003755] transition hover:bg-[#f5ca3f]"
+                    >
+                        Donate to this action →
+                    </a>
+                @endauth
+            @endif
+
+            <!-- Physical participation button -->
+            @if ($campaign->allows_participation)
+                @guest
+                    <a
+                        href="{{ route('login') }}"
+                        class="rounded-md bg-[#65D1FF] px-6 py-3 text-sm font-bold text-[#003755] transition hover:bg-[#00C7D9]"
+                    >
+                        Join this action →
+                    </a>
+                @else
+                    @if ($isOwner)
+                        <span class="rounded-md bg-white/80 px-5 py-3 text-sm font-semibold text-[#003755]">
+                            You created this action.
+                        </span>
+                    @elseif ($currentParticipant)
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="rounded-md bg-green-100 px-4 py-3 text-sm font-semibold text-green-800">
+                                You are participating
+                            </span>
+
+                            <form
+                                method="POST"
+                                action="{{ route('campaigns.participants.destroy', ['campaign' => $campaign, 'participant' => $currentParticipant]) }}"
+                                onsubmit="return confirm('Are you sure you want to leave this action?');"
+                            >
+                                @csrf
+                                @method('DELETE')
+
+                                <button
+                                    type="submit"
+                                    class="rounded-md border border-[#003755] px-5 py-3 text-sm font-bold text-[#003755] transition hover:bg-white/60"
+                                >
+                                    Leave action
+                                </button>
+                            </form>
+                        </div>
+                    @else
+                        <form
+                            method="POST"
+                            action="{{ route('campaigns.participants.store', $campaign) }}"
+                        >
+                            @csrf
+
+                            <button
+                                type="submit"
+                                class="rounded-md bg-[#65D1FF] px-6 py-3 text-sm font-bold text-[#003755] transition hover:bg-[#00C7D9]"
+                            >
+                                Join this action →
+                            </button>
+                        </form>
+                    @endif
+                @endguest
+            @endif
+
         </div>
     @endif
 
@@ -258,6 +347,56 @@
                 <p>Date created</p>
                 <p>{{ $campaign->created_at?->format('d-m-Y') }}</p>
             </div>
+
+            <!-- Participant list -->
+            @if ($campaign->allows_participation && $campaign->current_version_id !== null)
+                <div class="mt-8 rounded-md border border-[#65D1FF]/60 bg-white/70 p-5">
+                    <h3 class="text-lg font-bold text-[#003755]">
+                        Participants ({{ $campaign->participants->count() }})
+                    </h3>
+
+                    @if ($campaign->participants->isNotEmpty())
+                        <ul class="mt-3 space-y-2">
+                            @foreach ($campaign->participants as $participant)
+                                <li class="flex items-center gap-3 text-sm text-[#003755]">
+                                    <span
+                                        class="flex h-8 w-8 items-center justify-center rounded-full bg-[#65D1FF] font-bold text-[#003755]">
+                                        {{ strtoupper(substr($participant->name ?: 'U', 0, 1)) }}
+                                    </span>
+
+                                    <span>
+                                        {{ $participant->name ?: 'Community member' }}
+                                    </span>
+
+                                    <!-- Only the owner can remove participants -->
+                                    @if ($isOwner)
+                                        <form
+                                            method="POST"
+                                            action="{{ route('campaigns.participants.destroy', ['campaign' => $campaign, 'participant' => $participant]) }}"
+                                            onsubmit="return confirm('Are you sure you want to remove {{ e($participant->name ?: 'this participant') }} from this action?');"
+                                            class="ml-auto"
+                                        >
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button
+                                                type="submit"
+                                                class="rounded-md bg-red-100 px-3 py-1 text-xs font-semibold text-red-800 hover:bg-red-200"
+                                            >
+                                                Remove
+                                            </button>
+                                        </form>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p class="mt-3 text-sm text-[#477b91]">
+                            Nobody has joined this action yet. Be the first to participate!
+                        </p>
+                    @endif
+                </div>
+            @endif
 
             <!-- Owner controls -->
             @if ($isOwner)
@@ -310,16 +449,16 @@
             @if ($displayVersion && $displayVersion->media->isNotEmpty())
                 @foreach ($displayVersion->media as $media)
                     <div class="overflow-hidden rounded-md">
-                        @if ($media->media_type === 'image')
+                        @if ($media->isImage())
                             <img
-                                src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path) }}"
+                                src="{{ $media->url }}"
                                 alt="Image by {{ $campaign->title }}"
                                 class="media-image"
                             >
                         @else
                             <video controls preload="metadata" class="media-video bg-black">
                                 <source
-                                    src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path) }}"
+                                    src="{{ $media->url }}"
                                     type="{{ $media->mime_type }}"
                                 >
                                 Your browser cannot play this video.
@@ -328,7 +467,8 @@
                     </div>
                 @endforeach
             @else
-                <div class="flex min-h-64 items-center justify-center rounded-md bg-white/70 p-6 text-sm text-[#477b91]">
+                <div
+                    class="flex min-h-64 items-center justify-center rounded-md bg-white/70 p-6 text-sm text-[#477b91]">
                     No images or videos available.
                 </div>
             @endif
