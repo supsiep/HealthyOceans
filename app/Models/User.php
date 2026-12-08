@@ -3,8 +3,6 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -14,7 +12,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use LogicException;
 
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -28,10 +25,13 @@ class User extends Authenticatable
         'profile_completed_at',
     ];
 
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
     /**
-     * Assign the regular user role when no role was explicitly assigned.
-     * The role_id is intentionally not fillable, so users cannot assign
-     * themselves an admin/support role through mass assignment.
+     * Geef nieuwe gebruikers automatisch de standaardrol 'user'.
      */
     protected static function booted(): void
     {
@@ -46,7 +46,7 @@ class User extends Authenticatable
 
             if ($userRoleId === null) {
                 throw new LogicException(
-                    'The default "user" role does not exist. Run php artisan db:seed --class=RoleSeeder first.'
+                    'De standaardrol "user" bestaat niet. Voer eerst de RoleSeeder uit.'
                 );
             }
 
@@ -68,14 +68,22 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
-    public function donations(): HasMany
-    {
-        return $this->hasMany(Donation::class);
-    }
-
+    // Campagnes die deze gebruiker zelf heeft aangemaakt.
     public function campaigns(): HasMany
     {
         return $this->hasMany(Campaign::class);
+    }
+
+    // Campagnes waaraan deze gebruiker deelneemt.
+    public function joinedCampaigns(): BelongsToMany
+    {
+        return $this->belongsToMany(Campaign::class, 'campaign_user', 'user_id', 'campaign_id')
+            ->withTimestamps();
+    }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class);
     }
 
     public function approvedCampaigns(): HasMany
@@ -89,7 +97,7 @@ class User extends Authenticatable
             ->withPivot(['awarded_by_user_id', 'awarded_at']);
     }
 
-    /** Badges this user has manually awarded to other users. */
+    /** Badges die deze gebruiker handmatig aan anderen heeft toegekend. */
     public function badgesAwarded(): BelongsToMany
     {
         return $this->belongsToMany(Badge::class, 'user_badges', 'awarded_by_user_id', 'badge_id')

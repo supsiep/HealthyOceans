@@ -32,6 +32,13 @@
 </head>
 <body class="font-sans">
 <x-header></x-header>
+<form method="POST" action="{{ route('logout') }}">
+    @csrf
+
+    <button type="submit">
+        Uitloggen
+    </button>
+</form>
 <div class="w-full border-b-4 border-[#003755]"></div>
 
 <div class="aspect-[3000/600] w-full bg-cover bg-[center_35%] py-10 px-14"
@@ -116,7 +123,8 @@
                             <p class="text-sm text-white">{{ $action['description'] }}</p>
                         </div>
                         <div class="flex justify-end mt-6 pr-5 ml-auto">
-                            <a href="/campaigns" aria-label="View {{ $action['title'] }}" class="w-12 h-12  rounded-full bg-[#00C7D9] flex items-center justify-center">
+                            <a href="/campaigns" aria-label="View {{ $action['title'] }}"
+                               class="w-12 h-12  rounded-full bg-[#00C7D9] flex items-center justify-center">
                                 <span class="text-white text-4xl font-light leading-none">›</span>
                             </a>
                         </div>
