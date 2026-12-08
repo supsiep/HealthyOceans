@@ -364,7 +364,12 @@
 @endphp
 
 <main class="page-background">
-
+    <div class="mx-auto max-w-[1085px] px-10 pt-10">
+        <div class="mb-6 flex justify-between">
+            <a href="{{ route('home') }}" class="text-sm font-semibold text-[#003755] hover:underline">← Back to Home</a>
+            <a href="{{ route('campaigns.index') }}" class="text-sm font-semibold text-[#003755] hover:underline">View all actions →</a>
+        </div>
+    </div>
 
     <div class="page-content">
         <section class="hero">
@@ -376,14 +381,9 @@
             <p>Challenge yourself, get active and make a real difference for our oceans.</p>
 
             <div class="hero-buttons">
-                <a href="#join-action" class="join-button">Join action →</a>
+                <a href="{{ route('campaigns.join', $campaign) }}" class="join-button">Join action →</a>
                 <a href="{{ route('campaigns.index') }}" class="back-community-button">← Back to community</a>
             </div>
-<main class="hero-image">
-    <div class="mb-6 flex justify-between">
-        <a href="{{ route('home') }}" class="text-sm font-semibold text-[#003755] hover:underline">← Back to Home</a>
-        <a href="{{ route('campaigns.index') }}" class="text-sm font-semibold text-[#003755] hover:underline">View all actions →</a>
-    </div>
 
             @if ($campaign->status !== 'approved')
                 <div class="mt-3">
@@ -414,49 +414,6 @@
                     <p class="description">No description available for this action.</p>
                 @endif
             </div>
-    <section class="detail-layout">
-        <div>
-            <h2 class=" text-2xl font-bold text-[#65D1FF]">About the action</h2>
-            @if ($campaign->description)
-                <p class="mb-8 whitespace-pre-line text-base leading-7 text-[#003755]">
-                    {{ $campaign->description }}
-                </p>
-
-            @else
-                <p class="mb-8 text-base text-[#003755]">No description available for this action.</p>
-            @endif
-
-            <h2 class="mb-4 text-xl font-bold text-[#003755]">
-                Practical information
-            </h2>
-
-            <div class="info-row">
-                <span class="font-bold text-[#FCDA64]">●</span>
-                <p>Participation</p>
-                <p>Free</p>
-            </div>
-
-            <div class="info-row">
-                <span class="font-bold text-[#FCDA64]">●</span>
-                <p>Started by</p>
-                <p>{{ $campaign->user?->name ?: 'User' }}</p>
-            </div>
-
-            <div class="info-row">
-                <span class="font-bold text-[#FCDA64]">●</span>
-                <p>Date created</p>
-                <p>{{ $campaign->created_at?->format('d-m-Y') }}</p>
-            </div>
-
-            @if ($campaign->status === 'approved')
-                <div class="mt-8">
-                    <a href="{{ route('campaigns.join', $campaign) }}" class="mr-3 inline-block rounded-md bg-[#FCDA64] px-5 py-3 text-sm font-bold text-[#003755]">Join this action →</a>
-                    <button type="button" id="share-campaign-button" data-share-text="Support this campaign to turn the ocean red" data-share-url="{{ $shareUrl }}" class="rounded-md bg-[#003755] px-5 py-3 text-sm font-bold text-[#FCDA64] transition hover:bg-[#004b70]">Share action →</button>
-                    <p id="share-status" class="mt-2 text-sm text-green-700" role="status" aria-live="polite"></p>
-                </div>
-            @endif
-
-        </div>
 
             <div class="media-container">
 
@@ -514,7 +471,7 @@
                 <h2>Make a splash and protect our oceans.</h2>
                 <p>Join our swimming challenge and turn every meter into a step towards healthier oceans.</p>
 
-                <a href="#join-action">Join the action →</a>
+                <a href="{{ route('campaigns.join', $campaign) }}">Join the action →</a>
 
             </div>
 
