@@ -8,9 +8,9 @@
                 </a>
             </div>
             <ul class="footer-list flex-1">
-                <li><a class="footer-link" href="/">Home</a></li>
-                <li><a class="footer-link" href="/about">About</a></li>
-                <li><a class="footer-link" href="/contact">Contact</a></li>
+                <li><a @class(['footer-link', 'active' => request()->is('/')]) href="/">Home</a></li>
+                <li><a @class(['footer-link', 'active' => request()->is('about*')]) href="/about">About</a></li>
+                <li><a @class(['footer-link', 'active' => request()->is('contact*')]) href="/contact">Contact</a></li>
             </ul>
             <div class="flex-1"></div>
         </div>
