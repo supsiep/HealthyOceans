@@ -53,7 +53,10 @@ class CampaignController extends Controller
     public function show(Campaign $campaign): View
     {
         if ($campaign->status !== 'approved' && $campaign->user_id != auth()->id()) {
-            abort(404);
+            $hasJoined = auth()->check()
+                && $campaign->donations()->where('user_id', auth()->id())->exists();
+
+            abort_unless($hasJoined, 404);
         }
 
         $campaign->load([
