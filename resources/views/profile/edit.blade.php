@@ -20,46 +20,71 @@
             </div>
 
             <div class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @forelse ($topCampaigns as $campaign)
+                    @php
+                        $version = $campaign->currentVersion ?? $campaign->latestVersion;
+                        $media = $version?->media->first();
+                        $goal = (float) ($version?->goal_amount ?? 0);
+                        $raised = (float) ($campaign->raised_amount ?? 0);
+                        $progress = $goal > 0 ? min(100, ($raised / $goal) * 100) : 0;
+                    @endphp
 
-                @for($i = 0; $i < 3; $i++)
+                    <article class="overflow-hidden rounded-md bg-[#003755] pb-5">
+                        <div class="h-52">
+                            @if ($media?->media_type === 'image')
+                                <img
+                                    src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path) }}"
+                                    alt="Afbeelding bij {{ $version?->title ?? $campaign->title }}"
+                                    class="h-full w-full object-cover"
+                                >
+                            @else
+                                <div class="flex h-full items-center justify-center bg-gray-100 text-sm text-gray-500">
+                                    Geen afbeelding beschikbaar
+                                </div>
+                            @endif
+                        </div>
 
-                <article class="overflow-hidden rounded-md bg-[#003755] pb-5">
-                <div class="h-52">
-                    <img
-                        src="{{ asset('images/koraalzee.png') }}"
-                        alt="Voorbeeldafbeelding van een actie"
-                        class="h-full w-full object-cover"
-                    >
-                </div>
+                        <div class="p-4">
+                            <h3 class="text-2xl font-bold text-white">
+                                {{ $version?->title ?? $campaign->title }}
+                            </h3>
 
-                <div class="p-4">
-                    <h2 class="text-2xl font-bold text-white">Help het koraal herstellen</h2>
+                            <p class="mt-2 text-sm leading-6 text-white">
+                                {{ \Illuminate\Support\Str::limit($version?->description ?? '', 150) }}
+                            </p>
 
-                    <p class="mt-2 text-sm leading-6 text-white">
-                        Met deze actie beschermen we koraalriffen en het zeeleven.
-                    </p>
+                            <div class="mt-4 flex justify-between gap-2 text-sm">
+                    <span class="font-semibold text-[#FCDA64]">
+                        € {{ number_format($raised, 2, ',', '.') }} opgehaald
+                    </span>
+                                <span class="text-white">
+                        Doel: € {{ number_format($goal, 2, ',', '.') }}
+                    </span>
+                            </div>
 
-                    <div class="mt-4 flex justify-between gap-2 text-sm">
-                        <span class="font-semibold text-[#FCDA64]">€ 750,00 opgehaald</span>
-                        <span class="text-white">Doel: € 1.500,00</span>
-                    </div>
+                            <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/30">
+                                <div
+                                    class="h-full rounded-full bg-[#00C7D9]"
+                                    style="width: {{ $progress }}%"
+                                ></div>
+                            </div>
 
-                    <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/30">
-                        <div class="h-full w-1/2 rounded-full bg-[#00C7D9]"></div>
-                    </div>
-
-                    <p class="mt-3 text-xs text-gray-300">Gestart door Voorbeeldgebruiker · 01-12-2026</p>
-
-                    <div class="flex justify-end">
-                        <a href="#" class="flex h-12 w-12 items-center justify-center rounded-full bg-[#00C7D9] hover:bg-[#65D1FF]">
-                            <span class="text-4xl font-light leading-none text-white">›</span>
-                        </a>
-                    </div>
-                </div>
-                </article>
-                @endfor
-
+                            <div class="mt-4 flex justify-end">
+                                <a
+                                    href="{{ route('campaigns.show', $campaign) }}"
+                                    class="flex h-12 w-12 items-center justify-center rounded-full bg-[#00C7D9] hover:bg-[#65D1FF]"
+                                    aria-label="Bekijk {{ $version?->title ?? $campaign->title }}"
+                                >
+                                    <span class="text-4xl font-light leading-none text-white">›</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <p>Je hebt nog geen acties aangemaakt of je doet nog niet mee aan acties.</p>
+                @endforelse
             </div>
+
         </div>
     </section>
 

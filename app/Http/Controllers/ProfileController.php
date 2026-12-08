@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use App\Models\Campaign;
 
 class ProfileController extends Controller
 {
@@ -19,11 +20,24 @@ class ProfileController extends Controller
         $user = $request->user();
         $totalDonations = $user->donations()->paid()->sum('amount');
 
-
+        $topCampaigns = Campaign::query()
+            ->with(['currentVersion.media', 'latestVersion.media'])
+            ->withSum([
+                'donations as raised_amount' => fn ($query) => $query->where('status', 'paid'),
+            ], 'amount')
+            ->where(function ($query) use ($user) {
+                $query->where('user_id', $user->id)
+                    ->orWhereHas('participants', fn ($query) => $query->where('users.id', $user->id));
+            })
+            ->orderByDesc('raised_amount')
+            ->orderByDesc('campaigns.created_at')
+            ->limit(3)
+            ->get();
 
         return view('profile.edit', [
             'user' => $request->user(),
             'totalDonations' => $totalDonations,
+            'topCampaigns' => $topCampaigns,
         ]);
     }
 
@@ -67,12 +81,46 @@ class ProfileController extends Controller
     /**
      * Display the user's actions.
      */
-    public function actions()
+    public function actions(Request $request): View
     {
-        $user = Auth::user();
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'filter' => ['nullable', 'in:all,owner,participant'],
+            'search' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $filter = $validated['filter'] ?? 'all';
+        $search = trim($validated['search'] ?? '');
+
+        $campaigns = Campaign::query()
+            ->with([
+                'user',
+                'currentVersion.media',
+                'latestVersion.media',
+                'pendingVersion',
+            ])
+            ->withSum([
+                'donations as raised_amount' => fn ($query) => $query->where('status', 'paid'),
+            ], 'amount');
+
+        if ($search !== '') {
+            $campaigns->where(function ($query) use ($search) {
+                $query->whereHas('currentVersion', function ($query) use ($search) {
+                    $query->where('title', 'like', "%{$search}%");
+                })->orWhere(function ($query) use ($search) {
+                    $query->whereNull('current_version_id')
+                        ->whereHas('latestVersion', function ($query) use ($search) {
+                            $query->where('title', 'like', "%{$search}%");
+                        });
+                });
+            });
+        }
 
         return view('profile.actions', [
-            'user' => $user,
+            'campaigns' => $campaigns->latest()->get(),
+            'filter' => $filter,
+            'search' => $search,
         ]);
     }
 }
