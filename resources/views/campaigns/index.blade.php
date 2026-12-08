@@ -122,12 +122,12 @@
                                 <div class="flex flex-wrap justify-between gap-2 text-sm">
 
                                     <span class="font-semibold text-[#FCDA64]">
-                                        € {{ number_format($raised, 2, ',', '.') }} collected
+                                         {{ number_format($raised, 2, ',', '.') }}% collected
                                     </span>
 
-                                    <span class="text-white">
-                                        Doel: € {{ number_format($goal, 2, ',', '.') }}
-                                    </span>
+{{--                                    <span class="text-white">--}}
+{{--                                        Doel: {{ number_format($goal, 2) }}%--}}
+{{--                                    </span>--}}
 
                                 </div>
 
