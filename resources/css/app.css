@@ -252,6 +252,10 @@ footer textarea::placeholder {
 }
 
 /*profile*/
+.profile-action-section {
+    background-color: var(--light-gray);
+}
+
 .profile-data-section {
     background-color: var(--light-gray);
 }

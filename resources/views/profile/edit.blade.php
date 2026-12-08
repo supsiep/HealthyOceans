@@ -1,34 +1,4 @@
-{{--<x-app-layout>--}}
-{{--    <x-slot name="header">--}}
-{{--        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">--}}
-{{--            {{ __('Profile') }}--}}
-{{--        </h2>--}}
-{{--    </x-slot>--}}
-
-{{--    <div class="py-12">--}}
-{{--        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">--}}
-{{--            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">--}}
-{{--                <div class="max-w-xl">--}}
-{{--                    @include('profile.partials.update-profile-information-form')--}}
-{{--                </div>--}}
-{{--            </div>--}}
-
-{{--            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">--}}
-{{--                <div class="max-w-xl">--}}
-{{--                    @include('profile.partials.update-password-form')--}}
-{{--                </div>--}}
-{{--            </div>--}}
-
-{{--            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">--}}
-{{--                <div class="max-w-xl">--}}
-{{--                    @include('profile.partials.delete-user-form')--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
-{{--</x-app-layout>--}}
-
-    <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -42,20 +12,64 @@
 <body>
     <x-header></x-header>
 
-    <section class="profile-data-section">
+    <section class="profile-action-section">
         <div class="profile-content">
-            <span class="profile-span">profile</span>
-            <h2 class="profile-h2">Your information</h2>
-            <div class="profile-container">
-                <div class="profile-info">@include('profile.partials.update-profile-information-form')</div>
-                <div class="profile-data">@include('profile.partials.update-password-form')</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="profile-h2">Your top 3 actions</h2>
+                <a class="profile-nav" href="">View all your actions</a>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                @for($i = 0; $i < 3; $i++)
+
+                <article class="overflow-hidden rounded-md bg-[#003755] pb-5">
+                <div class="h-52">
+                    <img
+                        src="{{ asset('images/koraalzee.png') }}"
+                        alt="Voorbeeldafbeelding van een actie"
+                        class="h-full w-full object-cover"
+                    >
+                </div>
+
+                <div class="p-4">
+                    <h2 class="text-2xl font-bold text-white">Help het koraal herstellen</h2>
+
+                    <p class="mt-2 text-sm leading-6 text-white">
+                        Met deze actie beschermen we koraalriffen en het zeeleven.
+                    </p>
+
+                    <div class="mt-4 flex justify-between gap-2 text-sm">
+                        <span class="font-semibold text-[#FCDA64]">€ 750,00 opgehaald</span>
+                        <span class="text-white">Doel: € 1.500,00</span>
+                    </div>
+
+                    <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/30">
+                        <div class="h-full w-1/2 rounded-full bg-[#00C7D9]"></div>
+                    </div>
+
+                    <p class="mt-3 text-xs text-gray-300">Gestart door Voorbeeldgebruiker · 01-12-2026</p>
+
+                    <div class="flex justify-end">
+                        <a href="#" class="flex h-12 w-12 items-center justify-center rounded-full bg-[#00C7D9] hover:bg-[#65D1FF]">
+                            <span class="text-4xl font-light leading-none text-white">›</span>
+                        </a>
+                    </div>
+                </div>
+                </article>
+                @endfor
+
             </div>
         </div>
     </section>
+
     <section class="donated-section">
-        <h2 class="donated-h2">you donated</h2>
-        <p class="donated-p">{{number_format($totalDonations, 2, ',', ' ')}} euro</p>
+        <p class="donated-h2">You helped get rid of </p>
+        <p class="donated-p">{{number_format(($totalDonations*50), 2, ',', ' ')}} kg </p>
+        <p class="donated-h2">Plastic</p>
+        <p class="donated-h2">With <span style="color: var(--yellow)">{{number_format($totalDonations, 2, ',', ' ')}}</span> euros</p>
     </section>
+
     <section class="subscription-section">
         <div class="profile-content">
             <h2 class="profile-h2">Subscription</h2>
@@ -76,6 +90,17 @@
                         <a class="profile-nav" href="/subscription/manage">Manage Subscription</a>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="profile-data-section">
+        <div class="profile-content">
+{{--            <span class="profile-span">profile</span>--}}
+            <h2 class="profile-h2">Your information</h2>
+            <div class="profile-container">
+                <div class="profile-info">@include('profile.partials.update-profile-information-form')</div>
+                <div class="profile-data">@include('profile.partials.update-password-form')</div>
             </div>
         </div>
     </section>

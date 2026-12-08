@@ -19,6 +19,8 @@ class ProfileController extends Controller
         $user = $request->user();
         $totalDonations = $user->donations()->paid()->sum('amount');
 
+
+
         return view('profile.edit', [
             'user' => $request->user(),
             'totalDonations' => $totalDonations,
