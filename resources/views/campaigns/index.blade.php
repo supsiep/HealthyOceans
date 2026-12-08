@@ -31,8 +31,6 @@
 </style>
 
 <x-app-layout>
-    <x-header></x-header>
-    <div class="w-full border-b-4 border-[#003755]"></div>
 
     <div class="hero-image">
 
@@ -54,7 +52,7 @@
         <div class="mb-8 flex flex-wrap items-center gap-4 ">
 
             @auth
-                <a href="{{ route('campaigns.create') }}" class="rounded-md bg-[#003755] px-4 py-3 text-sm font-semibold text-[#FCDA64] hover:bg-[#004b70]">Create action</a>
+                <a href="{{ route('campaigns.create') }}" class="rounded-md bg-[#003755] px-4 py-3 text-sm font-semibold text-[#FCDA64] hover:bg-[#004b70]">Start action</a>
             @else
                 <a href="{{ route('login') }}" class="rounded-md bg-[#003755] px-4 py-3 text-sm font-semibold text-[#FCDA64] hover:bg-[#004b70]">Log in to start an action</a>
             @endauth
@@ -168,6 +166,5 @@
         @endif
 
     </div>
-    <x-footer></x-footer>
 
 </x-app-layout>

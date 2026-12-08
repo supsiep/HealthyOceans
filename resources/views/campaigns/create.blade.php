@@ -93,7 +93,7 @@
 
         <div>
             <h1 class="text-5xl font-bold text-[#003755]">
-                Make an <span class="text-[#65D1FF]">action.</span>
+                Start <span class="text-[#65D1FF]">action.</span>
             </h1>
 
             <p class="mt-4 text-sm text-[#003755]">Every action starts with someone who cares.</p>
@@ -101,7 +101,10 @@
             <div class="mt-3 h-1 w-48 rounded-full bg-[#FCDA64]"></div>
         </div>
 
-        <a href="{{ route('campaigns.index') }}" class="bg-[#003755] px-4 py-3 text-sm font-semibold rounded-lg text-[#fcda64] transition">← Back to actions</a>
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ route('home') }}" class="bg-[#003755] px-4 py-3 text-sm font-semibold rounded-lg text-[#fcda64] transition">← Back to home</a>
+            <a href="{{ route('campaigns.index') }}" class="border-2 border-[#003755] px-4 py-3 text-sm font-semibold rounded-lg text-[#003755] transition">View all actions →</a>
+        </div>
 
     </div>
 

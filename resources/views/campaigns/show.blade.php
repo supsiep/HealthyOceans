@@ -130,8 +130,9 @@
 @endphp
 
 <main class="hero-image">
-    <div class="mb-6">
-        <a href="{{ route('campaigns.index') }}" class="text-sm font-semibold text-[#003755] hover:underline">← Back to all actions</a>
+    <div class="mb-6 flex justify-between">
+        <a href="{{ route('home') }}" class="text-sm font-semibold text-[#003755] hover:underline">← Back to Home</a>
+        <a href="{{ route('campaigns.index') }}" class="text-sm font-semibold text-[#003755] hover:underline">View all actions →</a>
     </div>
 
     <div class="mb-7">
@@ -198,6 +199,7 @@
 
             @if ($campaign->status === 'approved')
                 <div class="mt-8">
+                    <a href="{{ route('campaigns.join', $campaign) }}" class="mr-3 inline-block rounded-md bg-[#FCDA64] px-5 py-3 text-sm font-bold text-[#003755]">Join this action →</a>
                     <button type="button" id="share-campaign-button" data-share-text="Support this campaign to turn the ocean red" data-share-url="{{ $shareUrl }}" class="rounded-md bg-[#003755] px-5 py-3 text-sm font-bold text-[#FCDA64] transition hover:bg-[#004b70]">Share action →</button>
                     <p id="share-status" class="mt-2 text-sm text-green-700" role="status" aria-live="polite"></p>
                 </div>
