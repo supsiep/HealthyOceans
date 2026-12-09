@@ -274,7 +274,7 @@
             background-image: url('/images/card-background.png');
             background-position: center bottom;
             background-repeat: no-repeat;
-            background-size: auto 100%;
+            background-size: auto 120%;
 
             border: 1px solid #e4e4e4;
             border-radius: 12px;
