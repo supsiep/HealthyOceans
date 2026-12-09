@@ -15,9 +15,6 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
-        <x-header></x-header>
-        <div class="w-full border-b-4 border-[#003755]"></div>
-
         <div class="min-h-screen bg-gray-100">
 
             <!-- Page Heading -->
@@ -34,7 +31,5 @@
                 {{ $slot }}
             </main>
         </div>
-
-        <x-footer></x-footer>
     </body>
 </html>

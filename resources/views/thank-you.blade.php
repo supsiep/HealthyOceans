@@ -19,17 +19,11 @@
     <div>
         <h1 class="text-5xl font-bold text-[#65D1FF]">Thank you!</h1>
         <h1 class="text-5xl font-bold text-[#003755]">{{ $user['name'] }}</h1>
-        <p class="max-w-xl font-semibold text-[#003755] py-3">
-            @if ($donation['was_saved'])
-                Your donation has been recorded. No payment was made.
-            @else
-                Thank you for supporting healthier oceans.
-            @endif
-        </p>
+        <p class="max-w-xl font-semibold text-[#003755] py-3">Your donation is already on its way to the ocean.
+            Here is what you just made possible.</p>
 
-        @if ($user['email'])
-            <p class="max-w-xl font-normal text-[#757575] py-3">Donor email: {{ $user['email'] }}</p>
-        @endif
+        <p class="max-w-xl font-normal text-[#757575] py-3">A confirmation has been sent to
+            {{ $user['email'] }}.</p>
     </div>
 
     <div class="bg-white rounded-xl shadow-lg px-6 py-5 w-full">

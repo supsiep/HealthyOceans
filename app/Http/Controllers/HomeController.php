@@ -2,21 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Campaign;
-use Illuminate\View\View;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index(): View
+    public function index()
     {
-        $actions = Campaign::with(['media' => function ($query) {
-            $query->orderBy('sort_order');
-        }])
-            ->where('status', 'approved')
-            ->latest()
-            ->take(3)
-            ->get();
-
-        return view('home', compact('actions'));
+        return view('home');
     }
 }
