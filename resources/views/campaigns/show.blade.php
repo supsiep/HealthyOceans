@@ -364,12 +364,12 @@
 @endphp
 
 <main class="page-background">
-    <div class="mx-auto max-w-[1085px] px-10 pt-10">
-        <div class="mb-6 flex justify-between">
-            <a href="{{ route('home') }}" class="text-sm font-semibold text-[#003755] hover:underline">← Back to Home</a>
-            <a href="{{ route('campaigns.index') }}" class="text-sm font-semibold text-[#003755] hover:underline">View all actions →</a>
-        </div>
-    </div>
+{{--    <div class="mx-auto max-w-[1085px] px-10 pt-10">--}}
+{{--        <div class="mb-6 flex justify-between">--}}
+{{--            <a href="{{ route('home') }}" class="text-sm font-semibold text-[#003755] hover:underline">← Back to Home</a>--}}
+{{--            <a href="{{ route('campaigns.index') }}" class="text-sm font-semibold text-[#003755] hover:underline">View all actions →</a>--}}
+{{--        </div>--}}
+{{--    </div>--}}
 
     <div class="page-content">
         <section class="hero">
