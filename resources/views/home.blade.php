@@ -1,24 +1,4 @@
-@php
-    $actions = [
-         [
-             'title' => 'Swim for the sea',
-             'description' => 'Swim 5 km to raise money for the ocean.',
-             'image' => 'swim.png'
-         ],
-         [
-             'title' => 'Run 15KM',
-             'description' => 'Run 15 km to raise money for the ocean.',
-             'image' => 'run.png'
-         ],
-         [
-             'title' => 'Bicycle for the sea',
-             'description' => 'Bicycle 10 km to raise money for the ocean.',
-             'image' => 'bicycle.png'
-         ]
-     ];
-@endphp
-
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +25,7 @@
         health, and secure a brighter future for generations to come.</p>
     <a href="/campaigns/create" class="flex items-center">
         <div class="py-3 px-3">
-            <button class="bg-[#003755] px-3 py-2 text-[#fff] font-bold text-lg rounded-md">Take action →</button>
+            <button class="bg-[#003755] px-3 py-2 text-[#fff] font-bold text-lg rounded-md">Start action →</button>
         </div>
     </a>
 </div>
@@ -107,17 +87,19 @@
 
         <div class="grid grid-cols-3 gap-6 px-3 py-3">
             @foreach($actions as $action)
+                @php($image = $action->media->firstWhere('media_type', 'image'))
                 <div class="bg-[#003755] rounded-md overflow-hidden pb-5 ">
-                    <img class="w-full aspect-[16/9] object-cover" src="{{ asset('images/' . $action['image']) }}"
-                         alt="{{ $action['title'] }}">
+                    @if ($image)
+                        <img class="w-full aspect-[16/9] object-cover" src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($image->file_path) }}"
+                             alt="{{ $action->title }}">
+                    @endif
                     <div class="flex">
                         <div class="p-3 text-[#FCDA64]">
-                            <h2 class="text-lg font-bold">{{ $action['title'] }}</h2>
-                            <p class="text-sm text-white">{{ $action['description'] }}</p>
+                            <h2 class="text-lg font-bold">{{ $action->title }}</h2>
+                            <p class="text-sm text-white">{{ \Illuminate\Support\Str::limit($action->description, 80) }}</p>
                         </div>
                         <div class="flex justify-end mt-6 pr-5 ml-auto">
-                            <a href="/campaigns" aria-label="View {{ $action['title'] }}" class="w-12 h-12  rounded-full bg-[#00C7D9] flex items-center justify-center">
-                                <span class="text-white text-4xl font-light leading-none">›</span>
+                            <a href="{{ route('campaigns.show', $action) }}" aria-label="View {{ $action->title }}" class="w-12 h-12 rounded-full bg-[#00C7D9] flex items-center justify-center">                                <span class="text-white text-4xl font-light leading-none">›</span>
                             </a>
                         </div>
                     </div>
