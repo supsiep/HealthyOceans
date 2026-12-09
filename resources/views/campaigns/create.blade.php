@@ -89,19 +89,22 @@
 
 <main class="page-background mx-0 w-full px-[4.5%] py-10">
 
+    <div class="mb-6 flex justify-between">
+        <a href="{{ route('home') }}" class="text-sm font-semibold text-[#003755] hover:underline">← Back to Home</a>
+        <a href="{{ route('campaigns.index') }}" class="text-sm font-semibold text-[#003755] hover:underline">View all actions →</a>
+    </div>
+
     <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
 
         <div>
             <h1 class="text-5xl font-bold text-[#003755]">
-                Make an <span class="text-[#65D1FF]">action.</span>
+                Start <span class="text-[#65D1FF]">action.</span>
             </h1>
 
             <p class="mt-4 text-sm text-[#003755]">Every action starts with someone who cares.</p>
             <p class="mt-1 text-sm text-[#003755]">Start your own fundraiser and help create cleaner oceans.</p>
             <div class="mt-3 h-1 w-48 rounded-full bg-[#FCDA64]"></div>
         </div>
-
-        <a href="{{ route('campaigns.index') }}" class="bg-[#003755] px-4 py-3 text-sm font-semibold rounded-lg text-[#fcda64] transition">← Back to actions</a>
 
     </div>
 

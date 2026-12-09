@@ -24,10 +24,10 @@
 /*header styling*/
 .site-header {
     position: relative;
-    width: 100vw;
+    width: 100%;
     background-color: var(--white);
     height: 10vh;
-    overflow: hidden;
+    z-index: 40;
     align-content: center;
 }
 
@@ -84,21 +84,47 @@
 
 .donate-button {
     padding: 10px 20px;
-    background-color: var(--dark-blue);
+    background-color: #FF5C00;
     color: var(--white);
     font-weight: 700;
     text-decoration: none;
     border-radius: 6px;
 }
 
+.banner-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.login-link {
+    color: var(--dark-blue);
+    font-weight: 700;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
 .profile-button {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
+    padding: 0;
 }
 
 .profile-img {
     width: 46px;
-    height: auto;
+    height: 46px;
+    min-width: 46px;
+    max-width: none;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .banner-img {
@@ -248,4 +274,259 @@ footer textarea::placeholder {
 .footer-donate-button:hover {
     background-color: var(--light-blue);
     color: var(--dark-blue);
+}
+
+/* Donation page */
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/Figtree/Figtree-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Proxima Nova";
+    src: url("../fonts/ProximaNova/ProximaNova/ProximaNovaRegular/ProximaNovaRegular.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Proxima Nova";
+    src: url("../fonts/ProximaNova/ProximaNova/ProximaNovaBold/ProximaNovaBold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+.donation-page {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--dark-blue);
+    font-family: "Figtree", sans-serif;
+    font-size: 16px;
+}
+
+.donation-hero {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 72px clamp(24px, 4.8vw, 92px) 48px;
+    --donation-background: none;
+    background-image: var(--donation-background);
+    background-position: center 25%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.donation-hero h1 {
+    margin: 0 0 16px;
+    font-family: "Proxima Nova", sans-serif;
+    font-size: clamp(40px, 3.4vw, 56px);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.donation-hero h1 span {
+    color: var(--medium-blue);
+}
+
+.donation-hero > p {
+    max-width: 360px;
+    margin: 0 0 32px;
+    font-size: 16px;
+    line-height: 1.25;
+}
+
+#donation-form {
+    display: grid;
+    gap: 6px;
+    width: min(100%, 720px);
+}
+
+#donation-form fieldset {
+    display: flex;
+    width: 220px;
+    max-width: 100%;
+    margin: 0 0 10px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #7b9dad;
+    border-radius: 4px;
+}
+
+#donation-form fieldset label {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+#donation-form fieldset input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+#donation-form fieldset label:has(input:checked) {
+    color: var(--white);
+    background-color: var(--dark-blue);
+}
+
+#donation-form fieldset label:has(input:focus-visible) {
+    outline: 2px solid var(--dark-blue);
+    outline-offset: -2px;
+}
+
+#donor-details {
+    display: grid;
+    gap: 6px;
+    width: min(100%, 576px);
+}
+
+.name-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.name-fields > div {
+    display: grid;
+    gap: 4px;
+}
+
+#donation-form > label,
+#donor-details > label {
+    margin-top: 2px;
+}
+
+#donation-form > input,
+#donation-form > select,
+#donation-form > textarea {
+    width: min(100%, 576px);
+}
+
+#donation-form input:not([type="checkbox"]):not([type="radio"]),
+#donation-form select,
+#donation-form textarea {
+    box-sizing: border-box;
+    min-height: 38px;
+    padding: 7px 9px;
+    border: 1px solid #7b9dad;
+    border-radius: 4px;
+    color: var(--dark-blue);
+    background-color: rgb(255 255 255 / 70%);
+    font: inherit;
+}
+
+#donation-form textarea {
+    min-height: 58px;
+    resize: vertical;
+}
+
+#donation-form input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.payment-and-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    width: min(100%, 576px);
+}
+
+.payment-methods p {
+    margin: 0 0 8px;
+}
+
+.payment-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.payment-icons img {
+    display: block;
+    width: auto;
+    height: 36px;
+    max-width: 80px;
+    object-fit: contain;
+}
+
+.donation-actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 10px;
+}
+
+#donation-form button,
+.anonymous-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 4px;
+    color: var(--dark-blue);
+    background-color: #FF5C00;
+    font: inherit;
+    cursor: pointer;
+}
+#donation-form button:hover {
+    background-color: #e65000;
+}
+
+#donation-form button {
+    color: var(--white);
+}
+
+.anonymous-toggle {
+    position: relative;
+    border: 1px solid #7b9dad;
+    background-color: #e6f7ff;
+}
+
+.anonymous-toggle:has(input:checked) {
+    color: var(--white);
+    background-color: var(--dark-blue);
+}
+
+.anonymous-toggle:has(input:focus-visible) {
+    outline: 2px solid var(--dark-blue);
+    outline-offset: 2px;
+}
+
+#donor-details[hidden] {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .donation-hero {
+        background-position: 58% center;
+    }
+
+    .payment-and-actions {
+        grid-template-columns: 1fr;
+        justify-items: start;
+    }
+
+    .donation-actions {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 480px) {
+    .name-fields {
+        grid-template-columns: 1fr;
+    }
 }
