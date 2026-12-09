@@ -113,7 +113,7 @@
                 <span class="mt-auto text-[#01CBE1] font-semibold group-hover:underline">Share now →</span>
         </a>
 
-        <a href="/start-action" class="group flex flex-col gap-3 rounded-xl p-6 min-h-52 bg-[#003755] text-white
+        <a href="{{ route('campaigns.create') }}" class="group flex flex-col gap-3 rounded-xl p-6 min-h-52 bg-[#003755] text-white
                            transition hover:-translate-y-1 hover:shadow-xl">
             <span class="w-10 h-10 rounded-full bg-[#FCDA64] text-[#003755] flex items-center justify-center font-bold">2</span>
             <p class="font-bold text-xl">Start your own action</p>

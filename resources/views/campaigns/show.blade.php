@@ -481,7 +481,7 @@
                 <h2>Every donation makes waves.</h2>
                 <p>Help us protect marine life and restore our oceans. Your contribution supports a cleaner, healthier ocean.</p>
 
-                <a href="{{ route('campaigns.index') }}">Donate now →</a>
+                <a href="{{ route('donate') }}">Donate now →</a>
 
             </div>
         </section>
