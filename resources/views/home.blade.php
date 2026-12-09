@@ -25,7 +25,7 @@
         health, and secure a brighter future for generations to come.</p>
     <a href="/campaigns/create" class="flex items-center">
         <div class="py-3 px-3">
-            <button class="bg-[#003755] px-3 py-2 text-[#fff] font-bold text-lg rounded-md">Start action →</button>
+            <button class="bg-[#003755] px-3 py-2 text-[#fff] font-semibold text-sm rounded-md">Start action →</button>
         </div>
     </a>
 </div>
@@ -42,7 +42,7 @@
             reverse ocean decline.</p>
         <a href="/about" class="flex items-center">
             <div class="px-3 py-3">
-                <button class="bg-[#FCDA64] px-3 py-2 rounded-md text-[#003755] font-bold text-lg">Read more →
+                <button class="bg-[#FCDA64] px-3 py-2 rounded-md text-[#003755] font-semibold text-sm">Read more →
                 </button>
             </div>
         </a>

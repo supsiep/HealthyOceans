@@ -14,6 +14,8 @@
 <body class="font-sans">
 <x-header></x-header>
 
+<div class="w-full border-b-4 border-[#003755]"></div>
+
 <div class="w-full bg-cover bg-[#EDFAFD] bg-[center_35%] py-16 border-b-2 border-blue-300">
 <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
     <div>
