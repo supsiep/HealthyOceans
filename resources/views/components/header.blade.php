@@ -24,9 +24,8 @@
             <nav class="header-nav">
                 <ul>
                     <li><a @class(['link', 'active' => request()->is('campaigns*')]) href="/campaigns">Community</a></li>
-                    <li><a @class(['link', 'active' => request()->is('contact*')]) href="/contact">Contact</a></li>
                     <li><a @class(['link', 'active' => request()->is('about*')]) href="/about">About</a></li>
-
+                    <li><a @class(['link', 'active' => request()->is('contact*')]) href="/contact">Contact</a></li>
                 </ul>
             </nav>
 
