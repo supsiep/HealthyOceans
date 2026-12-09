@@ -18,6 +18,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])
+    ->name('contact.show');
+
+Route::view('/about', 'about')->name('about');
 
 //Campaign routes
 Route::get('/campaigns', [\App\Http\Controllers\CampaignController::class, 'index'])
