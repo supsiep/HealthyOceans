@@ -452,13 +452,16 @@ footer textarea::placeholder {
     border: 0;
     border-radius: 4px;
     color: var(--dark-blue);
-    background-color: var(--yellow);
+    background-color: #FF5C00;
     font: inherit;
     cursor: pointer;
 }
-
 #donation-form button:hover {
-    background-color: #e3c13c;
+    background-color: #e65000;
+}
+
+#donation-form button {
+    color: var(--white);
 }
 
 .anonymous-toggle {
