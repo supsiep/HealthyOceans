@@ -21,6 +21,7 @@ class ProfileController extends Controller
         $totalDonations = $user->donations()->paid()->sum('amount');
 
         $topCampaigns = Campaign::query()
+            ->where('campaign_status', '!=', 'rejected')
             ->with(['currentVersion.media', 'latestVersion.media'])
             ->withSum([
                 'donations as raised_amount' => fn ($query) => $query->where('status', 'paid'),
@@ -94,6 +95,7 @@ class ProfileController extends Controller
         $search = trim($validated['search'] ?? '');
 
         $campaigns = Campaign::query()
+            ->where('campaign_status', '!=', 'rejected')
             ->with([
                 'user',
                 'currentVersion.media',
