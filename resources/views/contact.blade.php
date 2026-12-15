@@ -11,10 +11,9 @@
 <body>
     <x-header />
 
-    <main class="contact-page" style="background-image: url('{{ asset('images/contact-background.png') }}');">
+    <main class="contact-page" style="--page-art: url('{{ asset('images/contact-background.png') }}')">
         <section class="contact-hero" aria-labelledby="contact-title">
             <div class="contact-intro">
-                <p class="contact-eyebrow">We would love to hear from you</p>
                 <h1 id="contact-title">Contact</h1>
                 <p>
                     For questions, please view our <a href="#faq">FAQ page</a>.
@@ -34,7 +33,7 @@
 
                     <div class="form-field">
                         <label for="email">Email<span aria-hidden="true">*</span></label>
-                        <input id="email" name="email" type="email" placeholder="Name@gmail.com" required>
+                        <input id="email" name="email" type="email" placeholder="name@gmail.com" required>
                     </div>
 
                     <div class="form-field">
@@ -44,7 +43,7 @@
 
                     <div class="form-field">
                         <label for="message">Message<span aria-hidden="true">*</span></label>
-                        <textarea id="message" name="message" rows="5" placeholder="How can we help?" required></textarea>
+                        <textarea id="message" name="message" rows="3" placeholder="How can we help?" required></textarea>
                     </div>
 
                     <button type="submit">Send message <span aria-hidden="true">→</span></button>
