@@ -302,21 +302,30 @@ footer textarea::placeholder {
     font-display: swap;
 }
 
+/* About and Contact */
 .about-page,
 .contact-page {
+    position: relative;
+    isolation: isolate;
+    padding-inline: 4.5%;
     border-top: 4px solid var(--dark-blue);
     color: var(--dark-blue);
-    font-family: 'Figtree Local', sans-serif;
-    font-size: clamp(1rem, 1.39vw, 1.5rem);
-    line-height: 1.15;
+    font-family: 'Figtree', sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 .about-hero h1,
-.about-section > h2,
 .contact-intro h1 {
-    font-size: clamp(2.5rem, 4.45vw, 4.8rem);
+    font-size: 3rem;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1;
+}
+
+.about-hero p,
+.contact-intro p {
+    margin-top: 1rem;
+    font-weight: 600;
 }
 
 .about-hero h1 span,
@@ -328,13 +337,13 @@ footer textarea::placeholder {
 .contact-form button {
     display: inline-flex;
     align-items: center;
-    gap: .55em;
-    min-height: 2.5em;
-    padding: .6em .9em;
-    border-radius: .4em;
+    gap: .5rem;
+    padding: .75rem 1rem;
+    border-radius: .375rem;
     background: var(--yellow);
     color: var(--dark-blue);
-    font-size: 1em;
+    font-size: .875rem;
+    line-height: 1.25rem;
     font-weight: 700;
 }
 
@@ -348,22 +357,25 @@ footer textarea::placeholder {
 
 /* Contact */
 .contact-page {
-    min-height: min(83.5vw, 90rem);
-    padding: min(5.5vw, 6rem) 5.3% 12%;
-    background: var(--white) var(--page-art) center top / 100% 100% no-repeat;
+    min-height: 90vh;
+    padding-block: 55px 6rem;
+    background: linear-gradient(#e4f7ff, white 30%);
 }
 
-.contact-hero {
-    max-width: 96rem;
-    margin-inline: auto;
+.contact-page::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    height: 100%;
+    aspect-ratio: 1.2;
+    max-width: 100%;
+    background: var(--page-art) right top / cover no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 25%);
 }
 
 .contact-intro {
-    max-width: 22em;
-}
-
-.contact-intro p {
-    margin-top: .85em;
+    max-width: min(34rem, 50%);
 }
 
 .contact-intro a {
@@ -372,17 +384,18 @@ footer textarea::placeholder {
 
 .contact-content {
     display: grid;
-    grid-template-columns: 60% 26%;
+    grid-template-columns: minmax(0, 42rem) minmax(15rem, 25%);
     justify-content: space-between;
-    width: 92.5%;
-    margin-top: 3.6em;
+    gap: 6%;
+    max-width: 80rem;
+    margin-top: 2.5rem;
 }
 
 .contact-form {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.15em;
+    gap: 1rem;
 }
 
 .form-field {
@@ -391,8 +404,7 @@ footer textarea::placeholder {
 
 .form-field label {
     display: block;
-    margin-bottom: .5em;
-    font-size: 1.2em;
+    margin-bottom: .375rem;
     font-weight: 700;
 }
 
@@ -400,14 +412,14 @@ footer textarea::placeholder {
 .form-field textarea {
     display: block;
     width: 100%;
-    min-height: clamp(2.75rem, 3.55vw, 3.85rem);
-    padding: clamp(.65rem, .875vw, 1rem) 1em;
+    min-height: 2.75rem;
+    padding: .625rem .75rem;
     border: 1px solid #47758b;
-    border-radius: .25em;
+    border-radius: .25rem;
     background: var(--white);
     color: var(--dark-blue);
-    font-size: max(.875rem, .7em);
-    line-height: 1.3;
+    font-size: .875rem;
+    line-height: 1.25rem;
 }
 
 .form-field #name {
@@ -415,7 +427,7 @@ footer textarea::placeholder {
 }
 
 .form-field textarea {
-    min-height: clamp(5rem, 6.4vw, 7rem);
+    min-height: 6.25rem;
     resize: vertical;
 }
 
@@ -428,14 +440,14 @@ footer textarea::placeholder {
 .contact-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 2em;
-    padding-top: 3em;
+    gap: 1.5rem;
+    padding-top: 1.875rem;
 }
 
 .contact-card,
 .quick-answers {
-    border-radius: .55em;
-    padding: .95em .85em;
+    border-radius: .5rem;
+    padding: 1.25rem;
 }
 
 .contact-card {
@@ -445,43 +457,42 @@ footer textarea::placeholder {
 
 .contact-card h2,
 .quick-answers h2 {
-    font-size: 1.45em;
+    margin-bottom: .5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
     font-weight: 700;
-    margin-bottom: .45em;
 }
 
 .contact-card p {
     color: #111;
-    font-size: .9em;
     overflow-wrap: anywhere;
 }
 
 .contact-card p + p {
-    margin-top: .85em;
+    margin-top: .5rem;
 }
 
 .social-links {
     display: flex;
-    gap: .65em;
+    gap: .75rem;
 }
 
 .social-links img {
-    width: 2.1em;
+    width: 2.25rem;
 }
 
 .quick-answers {
     background: var(--dark-blue);
     color: var(--white);
+    font-size: .875rem;
 }
 
 .quick-answers p {
-    font-size: max(.75rem, .6em);
-    margin-bottom: .8em;
+    margin-bottom: .5rem;
 }
 
 .quick-answers a {
     color: #65d1ff;
-    font-size: max(.875rem, .8em);
 }
 
 .contact-card a:hover,
@@ -491,10 +502,7 @@ footer textarea::placeholder {
 
 /* About */
 .about-page {
-    position: relative;
-    isolation: isolate;
-    padding-inline: max(5.85%, (100% - 97rem) / 2) max(4.15%, (100% - 97rem) / 2);
-    padding-bottom: 1em;
+    padding-bottom: 3rem;
     background: linear-gradient(110deg, #fcfafd 15%, #daf1ff);
 }
 
@@ -502,123 +510,118 @@ footer textarea::placeholder {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 0 0 auto;
-    height: min(58vw, 63rem);
-    background: var(--page-art) top center / 100% 100% no-repeat;
-    mask-image: linear-gradient(black 50%, transparent 68%);
+    inset: 0 0 auto auto;
+    width: min(100%, 86rem);
+    aspect-ratio: 1672 / 941;
+    background: var(--page-art) top right / cover no-repeat;
+    mask-image: linear-gradient(black 50%, transparent 68%), linear-gradient(to right, transparent, black 22%);
+    mask-composite: intersect;
     filter: brightness(1.08);
     opacity: .78;
 }
 
 .about-hero {
-    min-height: min(30.8vw, 33.25rem);
-    padding-block: 4.6% 2em;
+    min-height: clamp(19rem, 24vw, 25rem);
+    padding-block: 55px 3rem;
 }
 
 .about-hero-content {
-    max-width: 21em;
+    max-width: 26rem;
 }
 
 .about-hero p {
-    margin-block: 1.15em 1.4em;
+    margin-bottom: 2rem;
     color: #111;
 }
 
 .about-section > h2 {
-    margin-bottom: .42em;
+    margin-bottom: 1.5rem;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 700;
 }
 
 .mission-grid {
     display: grid;
-    grid-template-columns: 1.65fr 1fr;
-    gap: 1.75%;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1.5rem;
 }
 
 .mission-card,
 .mission-image,
-.action-card,
+.about-page .action-card,
 .impact-metrics {
-    border-radius: .75em;
+    border-radius: .5rem;
 }
 
 .mission-card {
-    padding: 1.65em 1.75em 1.4em;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(1.5rem, 3vw, 4rem);
     background: var(--white);
     box-shadow: 0 2px 8px rgb(0 55 85 / 10%);
 }
 
 .mission-card p {
     color: #111;
-    font-size: clamp(1rem, 1.67vw, 1.8rem);
-    line-height: 1.23;
 }
 
 .mission-card .about-button {
-    min-height: 2.7em;
-    margin-top: 1.8em;
-    font-size: 1.1em;
-    padding-inline: .55em;
+    margin-top: 1.5rem;
 }
 
 .mission-image {
     width: 100%;
     height: 100%;
-    aspect-ratio: 1.14;
+    aspect-ratio: 1.55;
     object-fit: cover;
+    object-position: center 36%;
 }
 
 .actions-section {
-    width: 96%;
-    margin-top: 3em;
+    margin-top: 3rem;
 }
 
-.actions-section > h2 {
-    margin-bottom: .65em;
-}
-
-.action-cards,
+.about-page .action-cards,
 .impact-metrics {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
 }
 
-.action-cards {
-    gap: 5%;
-}
-
-.action-card {
-    min-height: 14.8em;
-    padding: 1.1em 1.3em 1.6em;
+.about-page .action-card {
+    padding: 1.5rem;
     background: var(--white);
 }
 
 .action-number {
     display: grid;
     place-items: center;
-    width: 2.4em;
+    width: 2.75rem;
     aspect-ratio: 1;
-    margin: 0 0 .25em -.15em;
+    margin-bottom: .75rem;
     border-radius: 50%;
     background: #d3f4fb;
-    font-size: 1.8em;
+    font-size: 1.25rem;
     font-weight: 700;
 }
 
-.action-card h3 {
-    font-size: 1.8em;
+.about-page .action-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
     font-weight: 700;
 }
 
-.action-card p {
-    max-width: 11em;
-    margin-top: .2em;
+.about-page .action-card p {
+    margin-top: .25rem;
     color: #606060;
-    font-size: 1.3em;
 }
 
 .impact-metrics {
-    margin-top: 3.6em;
-    padding: 3.4em 0 2.8em;
+    margin-top: 2.5rem;
+    padding: 2.5rem 1.5rem;
     background: var(--dark-blue);
     color: var(--white);
     text-align: center;
@@ -626,39 +629,29 @@ footer textarea::placeholder {
 
 .impact-metric strong {
     display: block;
+    margin-bottom: .5rem;
     color: var(--yellow);
-    font-size: 4em;
-    line-height: 1;
+    font-size: 2.25rem;
+    line-height: 2.5rem;
 }
 
 .impact-metric span {
-    display: block;
-    max-width: 9em;
-    margin-inline: auto;
-    font-size: 2em;
+    font-weight: 600;
 }
 
-@media (max-width: 1100px) {
-    .action-card h3,
-    .action-number {
-        font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+@media (max-width: 1100px), (max-aspect-ratio: 6/5) {
+    .contact-page {
+        min-height: max(90vh, 84vw);
+        /* Keep the fish above the form and the lower wave below the cards. */
+        background:
+            linear-gradient(100deg, white 10%, transparent 70%) top / 100% 60vw no-repeat,
+            linear-gradient(transparent 45vw, white 60vw, white calc(100% - 22vw), transparent calc(100% - 21vw)),
+            var(--page-art) top / 100% auto no-repeat,
+            var(--page-art) bottom / 100% auto no-repeat;
     }
 
-    .action-card p {
-        font-size: 1.1rem;
-    }
-
-    .impact-metric strong {
-        font-size: max(1.375rem, 5.5vw);
-    }
-
-    .impact-metric span {
-        font-size: max(.8125rem, 2.8vw);
-    }
-
-    .contact-content {
-        width: 100%;
-        grid-template-columns: 56% minmax(14rem, 30%);
+    .contact-page::before {
+        content: none;
     }
 }
 
@@ -669,6 +662,7 @@ footer textarea::placeholder {
     }
 
     .about-hero {
+        min-height: auto;
         padding-block: 7vw 2.5rem;
     }
 
@@ -681,13 +675,12 @@ footer textarea::placeholder {
     }
 
     .about-hero h1,
-    .about-section > h2,
     .contact-intro h1 {
         font-size: 2.25rem;
     }
 
     .mission-grid,
-    .action-cards,
+    .about-page .action-cards,
     .contact-content {
         grid-template-columns: 1fr;
         gap: 1.25rem;
@@ -697,58 +690,39 @@ footer textarea::placeholder {
         padding: 1.25rem;
     }
 
-    .mission-card p {
-        line-height: 1.4;
-    }
-
     .mission-image {
         height: auto;
         aspect-ratio: 4 / 3;
     }
 
-    .actions-section {
-        width: 100%;
-    }
-
-    .action-card {
-        min-height: auto;
-    }
-
-    .action-card p {
-        max-width: none;
-    }
-
     .impact-metrics {
         margin-top: 1.5rem;
         padding: 1.5rem .5rem;
+        gap: .5rem;
+    }
+
+    .impact-metric strong {
+        font-size: clamp(1.375rem, 5.5vw, 2.25rem);
+        line-height: 1.1;
+    }
+
+    .impact-metric span {
+        display: block;
+        font-size: .875rem;
+        line-height: 1.25;
     }
 
     .contact-page {
         padding-block: 7vw 24vw;
-        /* Keep the fish above the form and the lower wave below the stacked cards. */
-        background:
-            linear-gradient(100deg, white 10%, transparent 70%) top / 100% 60vw no-repeat,
-            linear-gradient(transparent 45vw, white 60vw, white calc(100% - 22vw), transparent calc(100% - 21vw)),
-            var(--page-art) top / 100% auto no-repeat,
-            var(--page-art) bottom / 100% auto no-repeat;
     }
 
     .contact-intro {
         max-width: min(63%, 22rem);
     }
 
-    .contact-content {
-        margin-top: 2.5rem;
-    }
-
     .contact-sidebar {
         gap: 1.25rem;
         padding-top: 1rem;
-    }
-
-    .contact-card,
-    .quick-answers {
-        padding: 1.25rem;
     }
 
     .form-field input,
