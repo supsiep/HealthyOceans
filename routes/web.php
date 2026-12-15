@@ -4,8 +4,11 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ThankYouController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\DonationController;
+use App\Http\Controllers\JoinActionController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/campaigns/{campaign}/join', [JoinActionController::class, 'show'])->name('campaigns.join');
 Route::get('/thank-you', [ThankYouController::class, 'show'])->name('thank-you');
 
 Route::get('/dashboard', function () {
@@ -22,6 +25,14 @@ Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])
     ->name('contact.show');
 
 Route::view('/about', 'about')->name('about');
+Route::get('/donate', function (){
+    return view('donate');
+})->name('donate');
+
+Route::post('/donate', [DonationController::class, 'store'])
+    ->name('donations.store');
+
+require __DIR__.'/auth.php';
 
 //Campaign routes
 Route::get('/campaigns', [\App\Http\Controllers\CampaignController::class, 'index'])
