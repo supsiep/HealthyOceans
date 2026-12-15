@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\CampaignStatus;
+use App\Models\Concerns\HasStartTime;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CampaignVersion extends Model
 {
+    use HasStartTime;
+
     protected $fillable = [
         'campaign_id',
         'version_number',
@@ -18,6 +21,9 @@ class CampaignVersion extends Model
         'goal_amount',
         'allows_donations',
         'allows_participation',
+        'starts_at',
+        'location',
+        'start_time',
         'status',
         'approved_by_user_id',
         'approved_at',
@@ -31,6 +37,7 @@ class CampaignVersion extends Model
             'goal_amount' => 'decimal:2',
             'allows_donations' => 'boolean',
             'allows_participation' => 'boolean',
+            'starts_at' => 'date',
             'status' => CampaignStatus::class,
             'approved_at' => 'datetime',
             'rejected_at' => 'datetime',

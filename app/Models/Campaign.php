@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\CampaignStatus;
+use App\Models\Concerns\HasStartTime;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,7 +15,10 @@ use Illuminate\Support\Str;
 
 class Campaign extends Model
 {
-    use SoftDeletes;
+    use HasStartTime, SoftDeletes;
+
+    /** Number of plastic bottles that one euro of donations pays to collect. */
+    public const BOTTLES_PER_EURO = 50;
 
     protected $fillable = [
         'user_id',
@@ -25,6 +29,9 @@ class Campaign extends Model
         'goal_amount',
         'allows_donations',
         'allows_participation',
+        'starts_at',
+        'location',
+        'start_time',
         'status',
         'approved_at',
     ];
@@ -35,6 +42,7 @@ class Campaign extends Model
             'goal_amount' => 'decimal:2',
             'allows_donations' => 'boolean',
             'allows_participation' => 'boolean',
+            'starts_at' => 'date',
             'status' => CampaignStatus::class,
             'approved_at' => 'datetime',
         ];
@@ -158,19 +166,29 @@ class Campaign extends Model
             ?? $this->currentVersion;
     }
 
-    /**
-     * Percentage (0-100) of the donation goal that has been reached.
-     * Expects the `raised_amount` aggregate to be loaded.
-     */
-    public function donationProgress(): float
+    /** Whether the day of the activity has arrived. Campaigns without a date count as started. */
+    public function hasStarted(): bool
     {
-        $goal = (float) $this->goal_amount;
+        return $this->starts_at === null || ! $this->starts_at->isFuture();
+    }
 
-        if (! $this->allows_donations || $goal <= 0) {
-            return 0.0;
-        }
+    /**
+     * Number of plastic bottles collected through paid donations.
+     * Expects the `raised_amount` aggregate to be loaded.
+     * The conversion itself is never shown to visitors.
+     */
+    public function plasticBottlesCollected(): int
+    {
+        return (int) floor((float) $this->raised_amount * self::BOTTLES_PER_EURO);
+    }
 
-        return min(100.0, ((float) $this->raised_amount / $goal) * 100);
+    /**
+     * The impact counter is only shown for campaigns that accept donations
+     * and whose day has arrived.
+     */
+    public function impactIsVisible(): bool
+    {
+        return $this->allows_donations && $this->hasStarted();
     }
 
     /** Short plain-text description used for link previews. */

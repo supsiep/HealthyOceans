@@ -95,10 +95,6 @@
                         $displayVersion = $campaign->currentVersion ?? $campaign->latestVersion;
                         $media = $displayVersion?->media->first();
 
-                        $goal = (float) $campaign->goal_amount;
-                        $raised = (float) $campaign->raised_amount;
-                        $progress = $campaign->donationProgress();
-
                         $isOwner = $campaign->isOwnedBy(auth()->user());
                     @endphp
 
@@ -178,31 +174,26 @@
 
                             <!-- Donation progress -->
                             @if ($campaign->allows_donations)
-                                <div class="mt-4">
-                                    <div class="flex flex-wrap justify-between gap-2 text-sm">
-                                        <span class="font-semibold text-[#FCDA64]">
-                                            € {{ number_format($raised, 2, ',', '.') }} collected
-                                        </span>
-
-                                        <span class="text-white">
-                                            Goal: € {{ number_format($goal, 2, ',', '.') }}
-                                        </span>
-                                    </div>
-
-                                    <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/30">
-                                        <div
-                                            class="h-full rounded-full bg-[#00C7D9]"
-                                            style="width: {{ $progress }}%"
-                                        ></div>
-                                    </div>
-                                </div>
+                                @if ($campaign->impactIsVisible())
+                                    <p class="mt-4 text-lg font-bold text-[#FCDA64]">
+                                        {{ number_format($campaign->plasticBottlesCollected(), 0, ',', '.') }}
+                                        plastic bottles collected
+                                    </p>
+                                @endif
                             @else
                                 <p class="mt-4 text-sm text-white">
                                     This action focuses on physical participation.
                                 </p>
                             @endif
 
-                            <p class="mt-3 text-xs text-gray-300">
+                            @if ($campaign->starts_at)
+                                <p class="mt-3 text-xs font-semibold text-white">
+                                    {{ $campaign->hasStarted() ? 'Started on' : 'Starts on' }}
+                                    {{ $campaign->starts_at->format('d-m-Y') }}
+                                </p>
+                            @endif
+
+                            <p class="mt-1 text-xs text-gray-300">
                                 Started by {{ $campaign->user?->name ?: 'User' }}
                                 · {{ $campaign->created_at?->format('d-m-Y') }}
                             </p>

@@ -72,15 +72,20 @@ class CampaignController extends Controller
         // show the latest submitted version to its owner.
         $displayVersion = $campaign->currentVersion ?? $campaign->latestVersion;
 
+        $currentParticipant = $user === null
+            ? null
+            : $campaign->participants->firstWhere('id', $user->getKey());
+
         return view('campaigns.show', [
             'campaign' => $campaign,
             'displayVersion' => $displayVersion,
             'isOwner' => $campaign->isOwnedBy($user),
-            'currentParticipant' => $user === null
-                ? null
-                : $campaign->participants->firstWhere('id', $user->getKey()),
+            'currentParticipant' => $currentParticipant,
             'shareUrl' => route('campaigns.show', $campaign),
             'shareDescription' => $campaign->shareDescription(),
+            'shareText' => $currentParticipant !== null
+                ? "I'm taking part in \"{$campaign->title}\" to help protect our oceans. Join me!"
+                : 'Support this action to help protect our oceans!',
             'shareImageUrl' => $displayVersion?->media->firstWhere('media_type', 'image')?->url,
         ]);
     }

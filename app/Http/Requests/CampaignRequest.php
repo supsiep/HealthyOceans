@@ -26,6 +26,9 @@ class CampaignRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
+            'starts_at' => $this->startsAtRules(),
+            'location' => ['exclude_unless:allows_participation,1', 'required', 'string', 'max:255'],
+            'start_time' => ['exclude_unless:allows_participation,1', 'required', 'date_format:H:i'],
             'description' => ['nullable', 'string', 'max:10000'],
             'allows_donations' => ['required', 'boolean'],
             'allows_participation' => ['required', 'boolean'],
@@ -50,6 +53,11 @@ class CampaignRequest extends FormRequest
     {
         return [
             'goal_amount.required' => 'Please enter a donation target.',
+            'location.required' => 'Please enter the location where people should meet.',
+            'start_time.required' => 'Please enter the time the action starts.',
+            'start_time.date_format' => 'Please enter a valid time.',
+            'starts_at.required' => 'Please choose a start date.',
+            'starts_at.after_or_equal' => 'The start date cannot be in the past.',
             'media.max' => 'You can upload a maximum of 5 files.',
             'media.*.mimes' => 'Only JPG, PNG, WEBP, MP4, MOV or WEBM files are allowed.',
             'media.*.max' => 'Each file can be a maximum of 50 MB.',
@@ -76,6 +84,26 @@ class CampaignRequest extends FormRequest
     }
 
     /**
+     * The start date must not be in the past, unless an edit keeps the
+     * date that was already saved.
+     *
+     * @return array<int, string>
+     */
+    private function startsAtRules(): array
+    {
+        $rules = ['required', 'date'];
+
+        $campaign = $this->route('campaign');
+        $savedDate = $campaign?->versionForEditing()?->starts_at?->toDateString();
+
+        if ($this->input('starts_at') !== $savedDate) {
+            $rules[] = 'after_or_equal:today';
+        }
+
+        return $rules;
+    }
+
+    /**
      * The validated campaign attributes, ready to be stored on a campaign
      * or a campaign version.
      *
@@ -84,13 +112,17 @@ class CampaignRequest extends FormRequest
     public function campaignData(): array
     {
         $allowsDonations = $this->boolean('allows_donations');
+        $allowsParticipation = $this->boolean('allows_participation');
 
         return [
             'title' => $this->validated('title'),
+            'starts_at' => $this->validated('starts_at'),
             'description' => $this->validated('description'),
             'goal_amount' => $allowsDonations ? $this->validated('goal_amount') : null,
             'allows_donations' => $allowsDonations,
-            'allows_participation' => $this->boolean('allows_participation'),
+            'allows_participation' => $allowsParticipation,
+            'location' => $allowsParticipation ? $this->validated('location') : null,
+            'start_time' => $allowsParticipation ? $this->validated('start_time') : null,
         ];
     }
 

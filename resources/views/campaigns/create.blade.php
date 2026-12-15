@@ -194,6 +194,34 @@
             </div>
 
 
+            <!-- Start date -->
+            <div>
+
+                <label for="starts_at" class="form-label">
+                    Start date
+                </label>
+
+                <p class="mb-2 text-sm text-[#477b91]">
+                    The day the action takes place.
+                </p>
+
+                <input
+                    id="starts_at"
+                    name="starts_at"
+                    type="date"
+                    value="{{ old('starts_at', now()->toDateString()) }}"
+                    min="{{ now()->toDateString() }}"
+                    required
+                    class="form-input"
+                >
+
+                @error('starts_at')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+
+            </div>
+
+
             <!-- Available support options -->
             <fieldset>
 
@@ -296,6 +324,52 @@
             </div>
 
 
+            <!-- Location and time, only for physical participation -->
+            <div
+                id="participation-fields"
+                class="space-y-6"
+                @if (!old('allows_participation', false)) hidden @endif
+            >
+
+                <div>
+                    <label for="location" class="form-label">
+                        Location
+                    </label>
+
+                    <input
+                        id="location"
+                        name="location"
+                        type="text"
+                        value="{{ old('location') }}"
+                        maxlength="255"
+                        class="form-input"
+                    >
+
+                    @error('location')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="start_time" class="form-label">
+                        Time
+                    </label>
+
+                    <input
+                        id="start_time"
+                        name="start_time"
+                        type="time"
+                        value="{{ old('start_time') }}"
+                        class="form-input"
+                    >
+
+                    @error('start_time')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+            </div>
+
             <!-- Media upload -->
             <div>
 
@@ -377,6 +451,23 @@
     // Set the correct visibility when the page loads.
     updateDonationFields();
 
+    // Show the location and time fields only for physical participation.
+    const participationCheckbox = document.querySelector('input[type="checkbox"][name="allows_participation"]');
+    const participationFields = document.getElementById('participation-fields');
+
+    function updateParticipationFields() {
+        const participationAllowed = participationCheckbox.checked;
+
+        participationFields.hidden = !participationAllowed;
+
+        participationFields.querySelectorAll('input').forEach((input) => {
+            input.required = participationAllowed;
+        });
+    }
+
+    participationCheckbox.addEventListener('change', updateParticipationFields);
+
+    updateParticipationFields();
 </script>
 
 </body>

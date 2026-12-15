@@ -1,5 +1,5 @@
 @use('App\Enums\CampaignStatus')
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="nl">
 
 <head>
@@ -67,21 +67,6 @@
             box-shadow: 0 4px 10px rgba(0, 55, 85, 0.10);
         }
 
-        .progress-track {
-            width: 100%;
-            height: 14px;
-            background: #dceaf0;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: #00C7D9;
-            border-radius: 999px;
-            transition: width 0.5s ease;
-        }
-
         .detail-layout {
             display: grid;
             grid-template-columns: 1.5fr 1fr;
@@ -123,12 +108,6 @@
 <x-header></x-header>
 
 <div class="w-full border-b-4 border-[#003755]"></div>
-
-@php
-    $goal = (float) $campaign->goal_amount;
-    $raised = (float) $campaign->raised_amount;
-    $progress = $campaign->donationProgress();
-@endphp
 
 <main class="hero-image">
 
@@ -181,8 +160,7 @@
         <!-- Current campaign status -->
         @if ($isOwner && $campaign->pendingVersion && $campaign->current_version_id !== null)
             <div class="mt-4 rounded-md border border-[#65D1FF] bg-white/80 p-4 text-sm">
-                Your updated version is waiting for approval. Visitors will continue to see the last approved version
-                until your changes are approved.
+                Your updated version is waiting for approval. Visitors will continue to see the last approved version until your changes are approved.
             </div>
         @elseif ($campaign->status === CampaignStatus::PendingReview)
             <span class="mt-4 inline-block rounded bg-[#FCDA64] px-3 py-1 text-sm font-semibold text-[#003755]">
@@ -195,26 +173,37 @@
         @endif
     </div>
 
-    <!-- Donation progress, only when donations are enabled -->
+    <!-- Impact, only when donations are enabled -->
     @if ($campaign->allows_donations)
         <div class="progress-card mb-12">
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
-                <span class="font-bold text-[#003755]">
-                    € {{ number_format($raised, 2, ',', '.') }} collected
-                </span>
+            @if ($campaign->impactIsVisible())
+                <p class="text-sm font-semibold uppercase tracking-wide text-[#477b91]">
+                    Our impact so far
+                </p>
 
-                <span class="font-bold text-[#003755]">
-                    Goal: € {{ number_format($goal, 2, ',', '.') }}
-                </span>
-            </div>
+                <p class="mt-2 text-[#003755]">
+                    <span class="text-4xl font-bold">
+                        {{ number_format($campaign->plasticBottlesCollected(), 0, ',', '.') }}
+                    </span>
+                    <span class="text-xl font-semibold">plastic bottles collected</span>
+                </p>
+            @else
+                <p class="font-semibold text-[#003755]">
+                    The plastic bottle counter starts on {{ $campaign->starts_at->format('d-m-Y') }}.
+                </p>
+            @endif
 
-            <div class="progress-track">
-                <div class="progress-fill" style="width: {{ $progress }}%"></div>
-            </div>
+            <!-- Money amounts are only visible to the owner of the action -->
+            @if ($isOwner)
+                <div class="mt-5 border-t border-[#477b91]/30 pt-4 text-sm text-[#003755]">
+                    <p class="font-semibold text-[#477b91]">Only visible to you</p>
 
-            <p class="mt-3 text-right text-sm text-[#003755]">
-                {{ number_format($progress, 1, ',', '.') }}% of the goal reached
-            </p>
+                    <p class="mt-1">
+                        € {{ number_format((float) $campaign->raised_amount, 2, ',', '.') }} raised
+                        · Goal: € {{ number_format((float) $campaign->goal_amount, 2, ',', '.') }}
+                    </p>
+                </div>
+            @endif
         </div>
     @endif
 
@@ -328,12 +317,34 @@
                     <p>Physical participation</p>
                     <p>Available</p>
                 </div>
+
+                @if ($campaign->location)
+                    <div class="info-row">
+                        <span class="font-bold text-[#FCDA64]">●</span>
+                        <p>Location</p>
+                        <p>{{ $campaign->location }}</p>
+                    </div>
+                @endif
+
+                @if ($campaign->start_time)
+                    <div class="info-row">
+                        <span class="font-bold text-[#FCDA64]">●</span>
+                        <p>Time</p>
+                        <p>{{ $campaign->start_time }}</p>
+                    </div>
+                @endif
             @endif
 
             <div class="info-row">
                 <span class="font-bold text-[#FCDA64]">●</span>
                 <p>Donations</p>
                 <p>{{ $campaign->allows_donations ? 'Accepted' : 'Not accepted' }}</p>
+            </div>
+
+            <div class="info-row">
+                <span class="font-bold text-[#FCDA64]">●</span>
+                <p>{{ $campaign->hasStarted() ? 'Started on' : 'Starts on' }}</p>
+                <p>{{ $campaign->starts_at?->format('d-m-Y') ?? '-' }}</p>
             </div>
 
             <div class="info-row">
@@ -359,8 +370,7 @@
                         <ul class="mt-3 space-y-2">
                             @foreach ($campaign->participants as $participant)
                                 <li class="flex items-center gap-3 text-sm text-[#003755]">
-                                    <span
-                                        class="flex h-8 w-8 items-center justify-center rounded-full bg-[#65D1FF] font-bold text-[#003755]">
+                                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#65D1FF] font-bold text-[#003755]">
                                         {{ strtoupper(substr($participant->name ?: 'U', 0, 1)) }}
                                     </span>
 
@@ -432,7 +442,7 @@
                     <button
                         type="button"
                         id="share-campaign-button"
-                        data-share-text="Support this campaign to help protect our oceans!"
+                        data-share-text="{{ $shareText }}"
                         data-share-url="{{ $shareUrl }}"
                         class="rounded-md bg-[#003755] px-5 py-3 text-sm font-bold text-[#FCDA64] transition hover:bg-[#004b70]"
                     >
@@ -467,8 +477,7 @@
                     </div>
                 @endforeach
             @else
-                <div
-                    class="flex min-h-64 items-center justify-center rounded-md bg-white/70 p-6 text-sm text-[#477b91]">
+                <div class="flex min-h-64 items-center justify-center rounded-md bg-white/70 p-6 text-sm text-[#477b91]">
                     No images or videos available.
                 </div>
             @endif
