@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/supsiep/HealthyOceans/main/public/Images/healthy-oceans-logo-blauw.png" alt="Healthy Oceans logo" width="220">
+
 # Healthy Oceans
 
 **A community platform for ocean conservation, campaign participation, and donations.**
