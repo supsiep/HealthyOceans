@@ -302,12 +302,12 @@ footer textarea::placeholder {
     font-display: swap;
 }
 
-/* About and Contact */
+/* About, Contact and FAQ */
 .about-page,
-.contact-page {
+.contact-page,
+.faq-page {
     position: relative;
     isolation: isolate;
-    padding-inline: 4.5%;
     border-top: 4px solid var(--dark-blue);
     color: var(--dark-blue);
     font-family: 'Figtree', sans-serif;
@@ -315,15 +315,23 @@ footer textarea::placeholder {
     line-height: 1.5;
 }
 
+.about-page,
+.contact-page,
+.faq-hero {
+    padding-inline: 4.5%;
+}
+
 .about-hero h1,
-.contact-intro h1 {
+.contact-intro h1,
+.faq-hero h1 {
     font-size: 3rem;
     font-weight: 700;
     line-height: 1;
 }
 
 .about-hero p,
-.contact-intro p {
+.contact-intro p,
+.faq-hero p {
     margin-top: 1rem;
     font-weight: 600;
 }
@@ -334,7 +342,8 @@ footer textarea::placeholder {
 }
 
 .about-button,
-.contact-form button {
+.contact-form button,
+.faq-contact a {
     display: inline-flex;
     align-items: center;
     gap: .5rem;
@@ -639,6 +648,241 @@ footer textarea::placeholder {
     font-weight: 600;
 }
 
+/* FAQ */
+.faq-page {
+    --faq-highlight: #d3f4fb;
+    background: #f2f2f2;
+}
+
+.faq-hero {
+    padding-block: 55px 2.5rem;
+    border-bottom: 4px solid #65d1ff;
+    background: var(--faq-highlight);
+    text-align: center;
+    text-wrap: balance;
+}
+
+.faq-content {
+    width: min(91%, 45rem);
+    margin-inline: auto;
+    padding-block: 2.5rem 6rem;
+}
+
+.faq-directory {
+    color: #111;
+}
+
+.faq-search {
+    position: relative;
+    display: block;
+    color: var(--dark-blue);
+}
+
+.faq-search svg {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.faq-search input {
+    display: block;
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    scroll-margin-top: 2rem;
+    border: 0;
+    border-radius: .875rem;
+    background: #fafffd;
+    box-shadow: 0 3px 4px rgb(0 0 0 / 25%);
+}
+
+.faq-search input::placeholder {
+    color: #333;
+    font-style: italic;
+}
+
+.faq-page :focus-visible {
+    outline: 2px solid var(--dark-blue);
+    outline-offset: 2px;
+}
+
+.faq-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 .75rem;
+    flex-wrap: wrap;
+    font-size: .9375rem;
+}
+
+.faq-feedback button,
+.faq-answer a {
+    flex-shrink: 0;
+    color: var(--dark-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.faq-feedback button {
+    padding-block: .625rem;
+}
+
+.faq-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-block: 1.25rem;
+}
+
+.faq-topics button {
+    padding: .375rem .75rem;
+    border: 1px solid #ccdade;
+    border-radius: 9999px;
+    background: var(--white);
+    color: var(--dark-blue);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.faq-topics button:hover {
+    background: var(--faq-highlight);
+}
+
+.faq-topics button[aria-pressed="true"] {
+    border-color: var(--dark-blue);
+    background: var(--dark-blue);
+    color: var(--white);
+}
+
+#faq-results {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.faq-group h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    scroll-margin-top: 2rem;
+}
+
+.faq-item {
+    margin-top: .75rem;
+    border-radius: .875rem;
+    background: var(--white);
+}
+
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: .875rem 1rem;
+    border-radius: inherit;
+    font-weight: 700;
+    line-height: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary svg {
+    flex-shrink: 0;
+    color: var(--dark-blue);
+}
+
+.faq-item[open] svg {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0 1rem 1rem;
+    color: #403c49;
+    font-size: .9375rem;
+    line-height: 1.375rem;
+    overflow-wrap: anywhere;
+}
+
+.faq-answer a {
+    display: inline-block;
+    margin-top: .75rem;
+}
+
+.faq-contact {
+    margin-top: 3rem;
+    padding: 2.5rem 1rem;
+    border-radius: .875rem;
+    background: var(--dark-blue);
+    color: var(--white);
+    text-align: center;
+}
+
+.faq-contact h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.faq-contact p {
+    margin-block: .75rem 1.5rem;
+}
+
+.faq-contact a:hover,
+.faq-contact a:focus-visible {
+    background: var(--white);
+}
+
+.faq-contact a:focus-visible {
+    outline-color: var(--yellow);
+}
+
+@media (max-width: 600px) {
+    .faq-topics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .faq-topics button {
+        min-height: 2.5rem;
+        padding-inline: .5rem;
+        line-height: 1.25;
+        text-wrap: balance;
+    }
+}
+
+@media (max-width: 1100px) {
+    .faq-page + footer .footer-input {
+        min-width: 0;
+    }
+
+    .faq-page + footer .footer-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .faq-page + footer .footer-list {
+        gap: 1rem;
+    }
+
+    .faq-page + footer .footer-info {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        text-align: center;
+    }
+
+    .faq-page + footer .newsletter {
+        width: min(100%, 24rem);
+    }
+}
+
 @media (max-width: 1100px), (max-aspect-ratio: 6/5) {
     .contact-page {
         min-height: max(90vh, 84vw);
@@ -657,11 +901,13 @@ footer textarea::placeholder {
 
 @media (max-width: 760px) {
     .about-page,
-    .contact-page {
+    .contact-page,
+    .faq-hero {
         padding-inline: 6%;
     }
 
-    .about-hero {
+    .about-hero,
+    .faq-hero {
         min-height: auto;
         padding-block: 7vw 2.5rem;
     }
@@ -675,8 +921,27 @@ footer textarea::placeholder {
     }
 
     .about-hero h1,
-    .contact-intro h1 {
+    .contact-intro h1,
+    .faq-hero h1 {
         font-size: 2.25rem;
+    }
+
+    .faq-content {
+        width: 88%;
+        padding-block: 2rem 3rem;
+    }
+
+    .faq-feedback p:not(.sr-only) {
+        margin-block: .5rem;
+    }
+
+    .faq-contact {
+        margin-top: 2.5rem;
+        padding-block: 2rem;
+    }
+
+    .faq-contact h2 {
+        font-size: 1.75rem;
     }
 
     .mission-grid,

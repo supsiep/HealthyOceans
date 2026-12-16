@@ -25,6 +25,7 @@ Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])
     ->name('contact.show');
 
 Route::view('/about', 'about')->name('about');
+Route::view('/faq', 'faq')->name('faq');
 Route::get('/donate', function (){
     return view('donate');
 })->name('donate');

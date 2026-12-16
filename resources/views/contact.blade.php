@@ -16,7 +16,7 @@
             <div class="contact-intro">
                 <h1 id="contact-title">Contact</h1>
                 <p>
-                    For questions, please view our <a href="#faq">FAQ page</a>.
+                    For questions, please view our <a href="{{ route('faq') }}">FAQ page</a>.
                     If you cannot find the answer to your question, feel free to
                     send an email through our contact form below.
                 </p>
@@ -68,7 +68,7 @@
                     <section id="faq" class="quick-answers">
                         <h2>Quick answers</h2>
                         <p>Your question might already be answered.</p>
-                        <a href="#faq">Check our FAQ →</a>
+                        <a href="{{ route('faq') }}">Check our FAQ →</a>
                     </section>
                 </aside>
             </div>
