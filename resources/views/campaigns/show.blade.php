@@ -1,4 +1,5 @@
 @use('App\Enums\CampaignStatus')
+@use('App\Enums\JoinReason')
 <!DOCTYPE html>
 <html lang="nl">
 
@@ -272,12 +273,39 @@
                         <form
                             method="POST"
                             action="{{ route('campaigns.participants.store', $campaign) }}"
+                            class="w-full max-w-md rounded-md border border-[#65D1FF]/60 bg-white/70 p-5"
                         >
                             @csrf
 
+                            <!-- Fixed answers only, so nothing has to be moderated -->
+                            <fieldset>
+                                <legend class="text-base font-bold text-[#003755]">
+                                    Why do you want to join this action?
+                                </legend>
+
+                                <div class="mt-3 space-y-2">
+                                    @foreach (JoinReason::cases() as $reason)
+                                        <label class="flex cursor-pointer items-center gap-3 text-sm text-[#003755]">
+                                            <input
+                                                type="radio"
+                                                name="join_reason"
+                                                value="{{ $reason->value }}"
+                                                @checked(old('join_reason') === $reason->value)
+                                                required
+                                            >
+                                            <span>{{ $reason->label() }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+
+                                @error('join_reason')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </fieldset>
+
                             <button
                                 type="submit"
-                                class="rounded-md bg-[#65D1FF] px-6 py-3 text-sm font-bold text-[#003755] transition hover:bg-[#00C7D9]"
+                                class="mt-4 rounded-md bg-[#65D1FF] px-6 py-3 text-sm font-bold text-[#003755] transition hover:bg-[#00C7D9]"
                             >
                                 Join this action →
                             </button>
@@ -374,9 +402,18 @@
                                         {{ strtoupper(substr($participant->name ?: 'U', 0, 1)) }}
                                     </span>
 
-                                    <span>
-                                        {{ $participant->name ?: 'Community member' }}
-                                    </span>
+                                    <div>
+                                        <span>
+                                            {{ $participant->name ?: 'Community member' }}
+                                        </span>
+
+                                        <!-- Answer given when joining (empty for people who joined earlier) -->
+                                        @if ($reason = JoinReason::tryFrom((string) $participant->pivot->join_reason))
+                                            <span class="block text-xs text-[#477b91]">
+                                                {{ $reason->label() }}
+                                            </span>
+                                        @endif
+                                    </div>
 
                                     <!-- Only the owner can remove participants -->
                                     @if ($isOwner)

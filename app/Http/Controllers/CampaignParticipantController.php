@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\JoinCampaignRequest;
 use App\Models\Campaign;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -11,9 +12,9 @@ use Illuminate\Support\Facades\Gate;
 class CampaignParticipantController extends Controller
 {
     /**
-     * Register the logged-in user for a campaign.
+     * Register the logged-in user for a campaign, together with the chosen reason.
      */
-    public function store(Request $request, Campaign $campaign): RedirectResponse
+    public function store(JoinCampaignRequest $request, Campaign $campaign): RedirectResponse
     {
         abort_unless($campaign->isPublished(), 404);
         abort_unless($campaign->allows_participation, 403);
@@ -26,16 +27,20 @@ class CampaignParticipantController extends Controller
                 ->with('error', 'You created this action and do not need to join it.');
         }
 
-        // Nothing is attached when the user has already joined.
-        $changes = $campaign->participants()->syncWithoutDetaching([$user->getKey()]);
+        // Keep the original answer when the user has already joined.
+        if ($campaign->participants()->whereKey($user->getKey())->exists()) {
+            return redirect()
+                ->route('campaigns.show', $campaign)
+                ->with('status', 'You have already joined this action.');
+        }
 
-        $message = $changes['attached'] === []
-            ? 'You have already joined this action.'
-            : 'You have successfully joined this action!';
+        $campaign->participants()->syncWithoutDetaching([
+            $user->getKey() => ['join_reason' => $request->joinReason()->value],
+        ]);
 
         return redirect()
             ->route('campaigns.show', $campaign)
-            ->with('status', $message);
+            ->with('status', 'You have successfully joined this action!');
     }
 
     /**

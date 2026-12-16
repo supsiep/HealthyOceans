@@ -114,7 +114,9 @@ class Campaign extends Model
      */
     public function participants(): BelongsToMany
     {
-        return $this->belongsToMany(User::class)->withTimestamps();
+        return $this->belongsToMany(User::class)
+            ->withPivot('join_reason')
+            ->withTimestamps();
     }
 
     /*

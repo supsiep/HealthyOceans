@@ -24,6 +24,7 @@ class CampaignController extends Controller
             ->visibleTo(auth()->user())
             ->with(['user', 'currentVersion.media', 'latestVersion.media', 'pendingVersion'])
             ->withSum('paidDonations as raised_amount', 'amount')
+            ->withCount('participants')
             ->latest()
             ->paginate(12);
 

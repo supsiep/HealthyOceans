@@ -193,6 +193,13 @@
                                 </p>
                             @endif
 
+                            @if ($campaign->allows_participation)
+                                <p class="mt-1 text-xs font-semibold text-white">
+                                    {{ $campaign->participants_count }}
+                                    {{ $campaign->participants_count === 1 ? 'participant' : 'participants' }} joined
+                                </p>
+                            @endif
+
                             <p class="mt-1 text-xs text-gray-300">
                                 Started by {{ $campaign->user?->name ?: 'User' }}
                                 · {{ $campaign->created_at?->format('d-m-Y') }}

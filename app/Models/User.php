@@ -82,7 +82,9 @@ class User extends Authenticatable
     /** Campaigns this user participates in (via the `campaign_user` pivot table). */
     public function joinedCampaigns(): BelongsToMany
     {
-        return $this->belongsToMany(Campaign::class)->withTimestamps();
+        return $this->belongsToMany(Campaign::class)
+            ->withPivot('join_reason')
+            ->withTimestamps();
     }
 
     public function donations(): HasMany
