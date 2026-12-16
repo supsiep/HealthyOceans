@@ -151,7 +151,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 45px;
             align-items: start;
-            margin: 0 0 40px;
+            margin-top: 30px;
         }
 
         .about-text {
@@ -394,15 +394,15 @@
             @endif
         </section>
 
-        <section class="progress-card">
+{{--        <section class="progress-card">--}}
 
-            <div class="progress-labels"><span>25KG of plastic removed</span><span>Goal 100%</span></div>
-            <div class="progress-track">
-                <div class="progress-fill" style="width: {{ $progress }}%"></div>
-            </div>
+{{--            <div class="progress-labels"><span>25KG of plastic removed</span><span>Goal 100%</span></div>--}}
+{{--            <div class="progress-track">--}}
+{{--                <div class="progress-fill" style="width: {{ $progress }}%"></div>--}}
+{{--            </div>--}}
 
-            <p class="progress-description">{{ number_format($progress, 0) }}% of the goal reached</p>
-        </section>
+{{--            <p class="progress-description">{{ number_format($progress, 0) }}% of the goal reached</p>--}}
+{{--        </section>--}}
 
         <section class="about-layout">
             <div class="about-text">
