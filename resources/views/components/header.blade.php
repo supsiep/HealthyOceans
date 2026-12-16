@@ -43,6 +43,9 @@
                             <p class="truncate font-bold text-[#003755]">{{ auth()->user()->name }}</p>
                         </div>
                         <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm font-semibold text-[#003755] hover:bg-[#eaf6fc]">My profile</a>
+                        @can('review-campaigns')
+                            <a href="{{ route('admin.campaigns.pending') }}" class="block px-4 py-2 text-sm font-semibold text-[#003755] hover:bg-[#eaf6fc]">Admin panel</a>
+                        @endcan
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="block w-full px-4 py-2 text-left text-sm font-semibold text-red-600 hover:bg-red-50">Log out</button>
@@ -51,6 +54,7 @@
                 </div>
             @else
                 <a class="login-link" href="{{ route('login') }}">Log in</a>
+                <a class="login-link" href="{{ route('register') }}">Sign up</a>
             @endauth
             <a class="donate-button" href="/donate">Donate →</a>
         </div>
