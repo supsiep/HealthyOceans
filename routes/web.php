@@ -3,7 +3,9 @@
 use App\Http\Controllers\Admin\CampaignVersionController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CampaignParticipantController;
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JoinActionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ThankYouController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +18,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/thank-you', [ThankYouController::class, 'show'])->name('thank-you');
+
+Route::view('/donate', 'donate')->name('donate');
+Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
 
 /*
 |--------------------------------------------------------------------------
@@ -47,6 +52,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/profile/actions', [ProfileController::class, 'actions'])->name('profile.actions');
+
+    // Join page of a campaign
+    Route::get('/campaigns/{campaign}/join', [JoinActionController::class, 'show'])
+        ->whereNumber('campaign')
+        ->name('campaigns.join');
 
     // Joining and leaving a campaign
     Route::resource('campaigns.participants', CampaignParticipantController::class)
@@ -81,4 +92,4 @@ Route::middleware(['auth', 'can:review-campaigns'])
 |--------------------------------------------------------------------------
 */
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

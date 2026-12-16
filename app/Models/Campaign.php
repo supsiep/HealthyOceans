@@ -61,10 +61,10 @@ class Campaign extends Model
     }
 
     /** The users who have participated in the campaign. */
-    public function participants(): BelongsToMany {
-        return $this->belongsToMany(User::class, 'campaign_user', 'campaign_id', 'user_id')
-            ->withTimestamps();
-    }
+//    public function participants(): BelongsToMany {
+//        return $this->belongsToMany(User::class, 'campaign_user', 'campaign_id', 'user_id')
+//            ->withTimestamps();
+//    }
 
     /** The administrator who approved the currently published version. */
     public function approvedBy(): BelongsTo
@@ -160,7 +160,7 @@ class Campaign extends Model
 
     public function isOwnedBy(?User $user): bool
     {
-        return $user !== null && (int) $this->user_id === (int) $user->getKey();
+        return $user !== null && (int)$this->user_id === (int)$user->getKey();
     }
 
     /**
@@ -177,7 +177,7 @@ class Campaign extends Model
     /** Whether the day of the activity has arrived. Campaigns without a date count as started. */
     public function hasStarted(): bool
     {
-        return $this->starts_at === null || ! $this->starts_at->isFuture();
+        return $this->starts_at === null || !$this->starts_at->isFuture();
     }
 
     /**
@@ -187,7 +187,7 @@ class Campaign extends Model
      */
     public function plasticBottlesCollected(): int
     {
-        return (int) floor((float) $this->raised_amount * self::BOTTLES_PER_EURO);
+        return (int)floor((float)$this->raised_amount * self::BOTTLES_PER_EURO);
     }
 
     /**
