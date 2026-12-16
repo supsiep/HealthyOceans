@@ -60,6 +60,12 @@ class Campaign extends Model
         return $this->belongsTo(User::class);
     }
 
+    /** The users who have participated in the campaign. */
+    public function participants(): BelongsToMany {
+        return $this->belongsToMany(User::class, 'campaign_user', 'campaign_id', 'user_id')
+            ->withTimestamps();
+    }
+
     /** The administrator who approved the currently published version. */
     public function approvedBy(): BelongsTo
     {

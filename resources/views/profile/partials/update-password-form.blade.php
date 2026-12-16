@@ -1,13 +1,11 @@
 <section>
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
+        <h3 class="profile-h3">
             {{ __('Update Password') }}
-        </h2>
+        </h3>
 
-        <p class="mt-1 text-sm text-gray-600">
+        <p class="profile-text">
             {{ __('Ensure your account is using a long, random password to stay secure.') }}
         </p>
-    </header>
 
     <form method="post" action="{{ route('password.update') }}" class="mt-6 space-y-6">
         @csrf
@@ -40,7 +38,7 @@
                     x-show="show"
                     x-transition
                     x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-gray-600"
+                    class="text-sm text-gray-600 dark:text-gray-400"
                 >{{ __('Saved.') }}</p>
             @endif
         </div>
