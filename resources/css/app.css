@@ -165,11 +165,15 @@ footer {
     color: var(--white);
 }
 
-.link.active, .footer-link.active, .header-info a.active h1 {
+.link.active,
+.footer-link.active,
+.header-info a.active h1 {
     text-decoration: underline;
 }
 
-.header-container .link, .footer-container .footer-link, .footer-donate-button{
+.header-container .link,
+.footer-container .footer-link,
+.footer-donate-button {
     font-weight: 700;
 }
 
@@ -438,6 +442,750 @@ footer textarea::placeholder {
     font-display: swap;
 }
 
+/* About, Contact and FAQ */
+.about-page,
+.contact-page,
+.faq-page {
+    position: relative;
+    isolation: isolate;
+    border-top: 4px solid var(--dark-blue);
+    color: var(--dark-blue);
+    font-family: 'Figtree', sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.about-page,
+.contact-page,
+.faq-hero {
+    padding-inline: 4.5%;
+}
+
+.about-hero h1,
+.contact-intro h1,
+.faq-hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.about-hero p,
+.contact-intro p,
+.faq-hero p {
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+.about-hero h1 span,
+.form-field label span {
+    color: #65d1ff;
+}
+
+.about-button,
+.contact-form button,
+.faq-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1rem;
+    border-radius: .375rem;
+    background: var(--yellow);
+    color: var(--dark-blue);
+    font-size: .875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+}
+
+.about-button:hover,
+.about-button:focus-visible,
+.contact-form button:hover,
+.contact-form button:focus-visible {
+    background: var(--dark-blue);
+    color: var(--white);
+}
+
+/* Contact */
+.contact-page {
+    min-height: 90vh;
+    padding-block: 55px 6rem;
+    background: linear-gradient(#e4f7ff, white 30%);
+}
+
+.contact-page::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    height: 100%;
+    aspect-ratio: 1.2;
+    max-width: 100%;
+    background: var(--page-art) right top / cover no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 25%);
+}
+
+.contact-intro {
+    max-width: min(34rem, 50%);
+}
+
+.contact-intro a {
+    text-decoration: underline;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem) minmax(15rem, 25%);
+    justify-content: space-between;
+    gap: 6%;
+    max-width: 80rem;
+    margin-top: 2.5rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.form-field {
+    width: 100%;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: .375rem;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .625rem .75rem;
+    border: 1px solid #47758b;
+    border-radius: .25rem;
+    background: var(--white);
+    color: var(--dark-blue);
+    font-size: .875rem;
+    line-height: 1.25rem;
+}
+
+.form-field #name {
+    width: 47%;
+}
+
+.form-field textarea {
+    min-height: 6.25rem;
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--dark-blue);
+    box-shadow: 0 0 0 2px #65d1ff;
+}
+
+.contact-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 1.875rem;
+}
+
+.contact-card,
+.quick-answers {
+    border-radius: .5rem;
+    padding: 1.25rem;
+}
+
+.contact-card {
+    background: var(--white);
+    box-shadow: 0 4px 16px rgb(0 55 85 / 8%);
+}
+
+.contact-card h2,
+.quick-answers h2 {
+    margin-bottom: .5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+}
+
+.contact-card p {
+    color: #111;
+    overflow-wrap: anywhere;
+}
+
+.contact-card p + p {
+    margin-top: .5rem;
+}
+
+.social-links {
+    display: flex;
+    gap: .75rem;
+}
+
+.social-links img {
+    width: 2.25rem;
+}
+
+.quick-answers {
+    background: var(--dark-blue);
+    color: var(--white);
+    font-size: .875rem;
+}
+
+.quick-answers p {
+    margin-bottom: .5rem;
+}
+
+.quick-answers a {
+    color: #65d1ff;
+}
+
+.contact-card a:hover,
+.quick-answers a:hover {
+    text-decoration: underline;
+}
+
+/* About */
+.about-page {
+    padding-bottom: 3rem;
+    background: linear-gradient(110deg, #fcfafd 15%, #daf1ff);
+}
+
+.about-page::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto auto;
+    width: min(100%, 86rem);
+    aspect-ratio: 1672 / 941;
+    background: var(--page-art) top right / cover no-repeat;
+    mask-image: linear-gradient(black 50%, transparent 68%), linear-gradient(to right, transparent, black 22%);
+    mask-composite: intersect;
+    filter: brightness(1.08);
+    opacity: .78;
+}
+
+.about-hero {
+    min-height: clamp(19rem, 24vw, 25rem);
+    padding-block: 55px 3rem;
+}
+
+.about-hero-content {
+    max-width: 26rem;
+}
+
+.about-hero p {
+    margin-bottom: 2rem;
+    color: #111;
+}
+
+.about-section > h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 700;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1.5rem;
+}
+
+.mission-card,
+.mission-image,
+.about-page .action-card,
+.impact-metrics {
+    border-radius: .5rem;
+}
+
+.mission-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(1.5rem, 3vw, 4rem);
+    background: var(--white);
+    box-shadow: 0 2px 8px rgb(0 55 85 / 10%);
+}
+
+.mission-card p {
+    color: #111;
+}
+
+.mission-card .about-button {
+    margin-top: 1.5rem;
+}
+
+.mission-image {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1.55;
+    object-fit: cover;
+    object-position: center 36%;
+}
+
+.actions-section {
+    margin-top: 3rem;
+}
+
+.about-page .action-cards,
+.impact-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.about-page .action-card {
+    padding: 1.5rem;
+    background: var(--white);
+}
+
+.action-number {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    aspect-ratio: 1;
+    margin-bottom: .75rem;
+    border-radius: 50%;
+    background: #d3f4fb;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.about-page .action-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+}
+
+.about-page .action-card p {
+    margin-top: .25rem;
+    color: #606060;
+}
+
+.impact-metrics {
+    margin-top: 2.5rem;
+    padding: 2.5rem 1.5rem;
+    background: var(--dark-blue);
+    color: var(--white);
+    text-align: center;
+}
+
+.impact-metric strong {
+    display: block;
+    margin-bottom: .5rem;
+    color: var(--yellow);
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+}
+
+.impact-metric span {
+    font-weight: 600;
+}
+
+/* FAQ */
+.faq-page {
+    --faq-highlight: #d3f4fb;
+    background: #f2f2f2;
+}
+
+.faq-hero {
+    padding-block: 55px 2.5rem;
+    border-bottom: 4px solid #65d1ff;
+    background: var(--faq-highlight);
+    text-align: center;
+    text-wrap: balance;
+}
+
+.faq-content {
+    width: min(91%, 45rem);
+    margin-inline: auto;
+    padding-block: 2.5rem 6rem;
+}
+
+.faq-directory {
+    color: #111;
+}
+
+.faq-search {
+    position: relative;
+    display: block;
+    color: var(--dark-blue);
+}
+
+.faq-search svg {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.faq-search input {
+    display: block;
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    scroll-margin-top: 2rem;
+    border: 0;
+    border-radius: .875rem;
+    background: #fafffd;
+    box-shadow: 0 3px 4px rgb(0 0 0 / 25%);
+}
+
+.faq-search input::placeholder {
+    color: #333;
+    font-style: italic;
+}
+
+.faq-page :focus-visible {
+    outline: 2px solid var(--dark-blue);
+    outline-offset: 2px;
+}
+
+.faq-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 .75rem;
+    flex-wrap: wrap;
+    font-size: .9375rem;
+}
+
+.faq-feedback button,
+.faq-answer a {
+    flex-shrink: 0;
+    color: var(--dark-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.faq-feedback button {
+    padding-block: .625rem;
+}
+
+.faq-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-block: 1.25rem;
+}
+
+.faq-topics button {
+    padding: .375rem .75rem;
+    border: 1px solid #ccdade;
+    border-radius: 9999px;
+    background: var(--white);
+    color: var(--dark-blue);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.faq-topics button:hover {
+    background: var(--faq-highlight);
+}
+
+.faq-topics button[aria-pressed="true"] {
+    border-color: var(--dark-blue);
+    background: var(--dark-blue);
+    color: var(--white);
+}
+
+#faq-results {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.faq-group h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    scroll-margin-top: 2rem;
+}
+
+.faq-item {
+    margin-top: .75rem;
+    border-radius: .875rem;
+    background: var(--white);
+}
+
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: .875rem 1rem;
+    border-radius: inherit;
+    font-weight: 700;
+    line-height: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary svg {
+    flex-shrink: 0;
+    color: var(--dark-blue);
+}
+
+.faq-item[open] svg {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0 1rem 1rem;
+    color: #403c49;
+    font-size: .9375rem;
+    line-height: 1.375rem;
+    overflow-wrap: anywhere;
+}
+
+.faq-answer a {
+    display: inline-block;
+    margin-top: .75rem;
+}
+
+.faq-contact {
+    margin-top: 3rem;
+    padding: 2.5rem 1rem;
+    border-radius: .875rem;
+    background: var(--dark-blue);
+    color: var(--white);
+    text-align: center;
+}
+
+.faq-contact h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.faq-contact p {
+    margin-block: .75rem 1.5rem;
+}
+
+.faq-contact a:hover,
+.faq-contact a:focus-visible {
+    background: var(--white);
+}
+
+.faq-contact a:focus-visible {
+    outline-color: var(--yellow);
+}
+
+@media (max-width: 600px) {
+    .faq-topics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .faq-topics button {
+        min-height: 2.5rem;
+        padding-inline: .5rem;
+        line-height: 1.25;
+        text-wrap: balance;
+    }
+}
+
+@media (max-width: 1100px) {
+    .faq-page + footer .footer-input {
+        min-width: 0;
+    }
+
+    .faq-page + footer .footer-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .faq-page + footer .footer-list {
+        gap: 1rem;
+    }
+
+    .faq-page + footer .footer-info {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        text-align: center;
+    }
+
+    .faq-page + footer .newsletter {
+        width: min(100%, 24rem);
+    }
+}
+
+@media (max-width: 1100px), (max-aspect-ratio: 6/5) {
+    .contact-page {
+        min-height: max(90vh, 84vw);
+        /* Keep the fish above the form and the lower wave below the cards. */
+        background:
+            linear-gradient(100deg, white 10%, transparent 70%) top / 100% 60vw no-repeat,
+            linear-gradient(transparent 45vw, white 60vw, white calc(100% - 22vw), transparent calc(100% - 21vw)),
+            var(--page-art) top / 100% auto no-repeat,
+            var(--page-art) bottom / 100% auto no-repeat;
+    }
+
+    .contact-page::before {
+        content: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .about-page,
+    .contact-page,
+    .faq-hero {
+        padding-inline: 6%;
+    }
+
+    .about-hero,
+    .faq-hero {
+        min-height: auto;
+        padding-block: 7vw 2.5rem;
+    }
+
+    .about-page::before {
+        background-image: linear-gradient(100deg, white, transparent 70%), var(--page-art);
+    }
+
+    .about-hero-content {
+        max-width: min(64%, 21rem);
+    }
+
+    .about-hero h1,
+    .contact-intro h1,
+    .faq-hero h1 {
+        font-size: 2.25rem;
+    }
+
+    .faq-content {
+        width: 88%;
+        padding-block: 2rem 3rem;
+    }
+
+    .faq-feedback p:not(.sr-only) {
+        margin-block: .5rem;
+    }
+
+    .faq-contact {
+        margin-top: 2.5rem;
+        padding-block: 2rem;
+    }
+
+    .faq-contact h2 {
+        font-size: 1.75rem;
+    }
+
+    .mission-grid,
+    .about-page .action-cards,
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .mission-card {
+        padding: 1.25rem;
+    }
+
+    .mission-image {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .impact-metrics {
+        margin-top: 1.5rem;
+        padding: 1.5rem .5rem;
+        gap: .5rem;
+    }
+
+    .impact-metric strong {
+        font-size: clamp(1.375rem, 5.5vw, 2.25rem);
+        line-height: 1.1;
+    }
+
+    .impact-metric span {
+        display: block;
+        font-size: .875rem;
+        line-height: 1.25;
+    }
+
+    .contact-page {
+        padding-block: 7vw 24vw;
+    }
+
+    .contact-intro {
+        max-width: min(63%, 22rem);
+    }
+
+    .contact-sidebar {
+        gap: 1.25rem;
+        padding-top: 1rem;
+    }
+
+    .form-field input,
+    .form-field textarea {
+        font-size: 1rem;
+    }
+
+    .form-field #name {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .site-header {
+        height: auto;
+        min-height: 78px;
+        padding: 8px 12px;
+    }
+
+    .header-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding: 0;
+    }
+
+    .header-info {
+        flex: 1 1 100%;
+    }
+
+    .header-info h1,
+    .banner-img {
+        display: none;
+    }
+
+    .header-nav {
+        order: 2;
+        flex: 1;
+    }
+
+    .header-nav ul {
+        justify-content: flex-start;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .header-actions {
+        order: 3;
+        gap: 8px;
+    }
+
+    .profile-img {
+        width: 34px;
+    }
+
+    .donate-button {
+        padding: 8px 10px;
+        font-size: .8rem;
 .donation-page {
     min-height: 100vh;
     margin: 0;
@@ -670,3 +1418,4 @@ footer textarea::placeholder {
         grid-template-columns: 1fr;
     }
 }
+}}

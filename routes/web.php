@@ -22,6 +22,14 @@ Route::get('/thank-you', [ThankYouController::class, 'show'])->name('thank-you')
 Route::view('/donate', 'donate')->name('donate');
 Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
 
+Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])
+    ->name('contact.show');
+
+Route::view('/about', 'about')->name('about');
+Route::view('/faq', 'faq')->name('faq');
+// Homepage
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 /*
 |--------------------------------------------------------------------------
 | Campaigns
