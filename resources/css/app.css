@@ -28,7 +28,7 @@
     width: 100%;
     background-color: var(--white);
     height: 10vh;
-    overflow: hidden;
+    z-index: 40;
     align-content: center;
 }
 
@@ -85,21 +85,47 @@
 
 .donate-button {
     padding: 10px 20px;
-    background-color: var(--dark-blue);
+    background-color: #FF5C00;
     color: var(--white);
     font-weight: 700;
     text-decoration: none;
     border-radius: 6px;
 }
 
+.banner-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.login-link {
+    color: var(--dark-blue);
+    font-weight: 700;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
 .profile-button {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
+    padding: 0;
 }
 
 .profile-img {
     width: 46px;
-    height: auto;
+    height: 46px;
+    min-width: 46px;
+    max-width: none;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .banner-img {
@@ -588,13 +614,16 @@ footer textarea::placeholder {
     border: 0;
     border-radius: 4px;
     color: var(--dark-blue);
-    background-color: var(--yellow);
+    background-color: #FF5C00;
     font: inherit;
     cursor: pointer;
 }
-
 #donation-form button:hover {
-    background-color: #e3c13c;
+    background-color: #e65000;
+}
+
+#donation-form button {
+    color: var(--white);
 }
 
 .anonymous-toggle {

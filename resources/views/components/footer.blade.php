@@ -39,7 +39,7 @@
                 </a>
             </div>
             <div class="footer-donate">
-                <a class="footer-donate-button" href="/donate">Donate</a>
+                <a class="donate-button" href="/donate">Donate</a>
             </div>
         </div>
     </div>

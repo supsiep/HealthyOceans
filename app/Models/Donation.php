@@ -31,6 +31,7 @@ class Donation extends Model
     {
         return [
             'amount' => 'decimal:2',
+            'is_anonymous' => 'boolean',
             'paid_at' => 'datetime',
         ];
     }

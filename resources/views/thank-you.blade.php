@@ -14,16 +14,24 @@
 <body class="font-sans">
 <x-header></x-header>
 
+<div class="w-full border-b-4 border-[#003755]"></div>
+
 <div class="w-full bg-cover bg-[#EDFAFD] bg-[center_35%] py-16 border-b-2 border-blue-300">
 <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
     <div>
         <h1 class="text-5xl font-bold text-[#65D1FF]">Thank you!</h1>
         <h1 class="text-5xl font-bold text-[#003755]">{{ $user['name'] }}</h1>
-        <p class="max-w-xl font-semibold text-[#003755] py-3">Your donation is already on its way to the ocean.
-            Here is what you just made possible.</p>
+        <p class="max-w-xl font-semibold text-[#003755] py-3">
+            @if ($donation['was_saved'])
+                Your donation has been recorded. No payment was made.
+            @else
+                Thank you for supporting healthier oceans.
+            @endif
+        </p>
 
-        <p class="max-w-xl font-normal text-[#757575] py-3">A confirmation has been sent to
-            {{ $user['email'] }}.</p>
+        @if ($user['email'])
+            <p class="max-w-xl font-normal text-[#757575] py-3">Donor email: {{ $user['email'] }}</p>
+        @endif
     </div>
 
     <div class="bg-white rounded-xl shadow-lg px-6 py-5 w-full">
@@ -107,7 +115,7 @@
                 <span class="mt-auto text-[#01CBE1] font-semibold group-hover:underline">Share now →</span>
         </a>
 
-        <a href="/start-action" class="group flex flex-col gap-3 rounded-xl p-6 min-h-52 bg-[#003755] text-white
+        <a href="{{ route('campaigns.create') }}" class="group flex flex-col gap-3 rounded-xl p-6 min-h-52 bg-[#003755] text-white
                            transition hover:-translate-y-1 hover:shadow-xl">
             <span class="w-10 h-10 rounded-full bg-[#FCDA64] text-[#003755] flex items-center justify-center font-bold">2</span>
             <p class="font-bold text-xl">Start your own action</p>

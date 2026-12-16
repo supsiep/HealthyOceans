@@ -31,8 +31,6 @@
 </style>
 
 <x-app-layout>
-    <x-header></x-header>
-    <div class="w-full border-b-4 border-[#003755]"></div>
 
     <div class="hero-image">
 
@@ -54,9 +52,9 @@
         <div class="mb-8 flex flex-wrap items-center gap-4 ">
 
             @auth
-                <a href="{{ route('campaigns.create') }}" class="rounded-md bg-[#003755] px-4 py-3 text-sm font-semibold text-[#FCDA64] hover:bg-[#004b70]">Create action</a>
+                <a href="{{ route('campaigns.create') }}" class="rounded-md bg-[#003755] px-4 py-3 text-sm font-semibold text-[#FCDA64] ">Start action</a>
             @else
-                <a href="{{ route('login') }}" class="rounded-md bg-[#003755] px-4 py-3 text-sm font-semibold text-[#FCDA64] hover:bg-[#004b70]">Log in to start an action</a>
+                <a href="{{ route('login') }}" class="rounded-md bg-[#003755] px-4 py-3 text-sm font-semibold text-[#FCDA64]">Log in to start an action</a>
             @endauth
                 <a href="" class=" text-sm px-4 py-3 rounded-md bg-[#FCDA64] text-[#003755] font-bold">View community posts</a>
         </div>
@@ -124,12 +122,12 @@
                                 <div class="flex flex-wrap justify-between gap-2 text-sm">
 
                                     <span class="font-semibold text-[#FCDA64]">
-                                        € {{ number_format($raised, 2, ',', '.') }} collected
+                                         {{ number_format($raised, 2, ',', '.') }}% collected
                                     </span>
 
-                                    <span class="text-white">
-                                        Doel: € {{ number_format($goal, 2, ',', '.') }}
-                                    </span>
+{{--                                    <span class="text-white">--}}
+{{--                                        Doel: {{ number_format($goal, 2) }}%--}}
+{{--                                    </span>--}}
 
                                 </div>
 
@@ -168,6 +166,5 @@
         @endif
 
     </div>
-    <x-footer></x-footer>
 
 </x-app-layout>
