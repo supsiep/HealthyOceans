@@ -24,7 +24,7 @@ class DonationController extends Controller
             'anonymous' => ['sometimes', 'boolean'],
         ]);
 
-        Donation::create([
+        $donation = Donation::create([
             'user_id' => $request->user()?->id,
             'amount' => $validated['amount'],
             'currency' => 'EUR',
@@ -38,6 +38,8 @@ class DonationController extends Controller
             'message' => $validated['message'] ?? null,
         ]);
 
-        return back()->with('success', 'Your donation was saved. No payment was made.');
+        $request->session()->put('thank_you_donation_id', $donation->id);
+
+        return redirect()->route('thank-you');
     }
 }
