@@ -103,16 +103,16 @@
                     @if ($version->media->isNotEmpty())
                         <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                             @foreach ($version->media as $media)
-                                @if ($media->media_type === 'image')
+                                @if ($media->isImage())
                                     <img
-                                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path) }}"
+                                        src="{{ $media->url }}"
                                         alt="Campaign media"
                                         class="h-36 w-full rounded object-cover"
                                     >
                                 @else
                                     <video controls preload="metadata" class="h-36 w-full rounded bg-black object-contain">
                                         <source
-                                            src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($media->file_path) }}"
+                                            src="{{ $media->url }}"
                                             type="{{ $media->mime_type }}"
                                         >
                                     </video>
