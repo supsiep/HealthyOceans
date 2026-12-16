@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CampaignStatus;
 use App\Models\Campaign;
 use Illuminate\View\View;
 
@@ -9,7 +10,7 @@ class JoinActionController extends Controller
 {
     public function show(Campaign $campaign): View
     {
-        if ($campaign->status !== 'approved') {
+        if ($campaign->status !== CampaignStatus::Approved) {
             abort(404);
         }
 
