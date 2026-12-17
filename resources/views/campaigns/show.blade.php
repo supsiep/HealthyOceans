@@ -49,7 +49,7 @@
         }
 
         .page-background {
-            background-image: url('{{ asset('storage/Images/Header-detail.png') }}');
+            background-image: url('{{ asset('Images/Header-detail.png') }}');
             width: 100%;
             min-height: 780px;
             box-sizing: border-box;
@@ -248,7 +248,7 @@
             padding: 30px 35px;
             overflow: hidden;
             background-color: #fff;
-            background-image: url('{{ asset('storage/Images/card-background.png') }}');
+            background-image: url('{{ asset('Images/card-background.png') }}');
             background-position: center bottom;
             background-repeat: no-repeat;
             background-size: auto 120%;
@@ -431,7 +431,7 @@
 
         <section class="practical-layout">
             <div class="practical-map">
-                <img src="{{ asset('storage/Images/swim-card.png') }}" alt="" class="map-image">
+                <img src="{{ asset('Images/swim-card.png') }}" alt="" class="map-image">
             </div>
 
             <div class="practical-info">
