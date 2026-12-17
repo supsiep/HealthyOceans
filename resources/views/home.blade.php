@@ -79,7 +79,7 @@
                 <h1 class="text-3xl font-bold text-[#003755]">A Stronger Ocean.</h1>
             </div>
             <a href="/campaigns" class="flex items-center">
-                <button class="text-[#01CBE1] border-2 border-[#01CBE1] px-3 py-2 rounded-md text-lg font-semibold">
+                <button class="bg-[#003755] text-[#FCDA64] border-2 border-[#003755] px-3 py-2 rounded-md text-lg font-semibold hover:bg-[#004b70]">
                     View All Actions →
                 </button>
             </a>

@@ -23,21 +23,21 @@
 <main class="w-full bg-white bg-cover bg-center bg-no-repeat pb-16" style="background-image: url('{{ asset('Images/aquagolven.png') }}')">
     <div class="w-full">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-8">
-            <div class="mb-6 flex justify-between">
-                <a href="{{ route('campaigns.show', $campaign) }}"
-                   class="text-sm font-semibold text-[#003755] hover:underline">← Back to action</a>
-                <a href="{{ route('campaigns.index') }}" class="text-sm font-semibold text-[#003755] hover:underline">View all actions →</a>
-            </div>
-
             <h1 class="text-5xl font-bold leading-tight text-[#003755]">
                 Join action<br>
                 <span class="text-[#70E9FF]">Make a</span> difference.
             </h1>
             <div class="mt-3 h-1 w-4/12 max-w-full rounded-full bg-[#FCDA64]"></div>
+
+            <div class="mt-6 flex flex-wrap justify-between gap-3">
+                <a href="{{ route('campaigns.show', $campaign) }}"
+                   class="rounded-md bg-[#003755] px-5 py-3 text-sm font-bold text-[#FCDA64] transition hover:bg-[#004b70]">← Back to action</a>
+                <a href="{{ route('campaigns.index') }}" class="rounded-md bg-[#003755] px-5 py-3 text-sm font-bold text-[#FCDA64] transition hover:bg-[#004b70]">View all actions →</a>
+            </div>
         </div>
     </div>
 
-    <div class="mx-auto mt-10 max-w-7xl px-4 sm:px-8">
+    <div class="mx-auto mt-2 max-w-7xl px-4 sm:px-8">
         <div class="grid items-start gap-10 lg:grid-cols-2">
             <div>
                 <div class="flex flex-wrap items-center gap-3">

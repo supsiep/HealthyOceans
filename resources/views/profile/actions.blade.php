@@ -103,9 +103,9 @@
 
                                 @if ($isOwner && $campaign->pendingVersion)
                                     <span class="rounded bg-[#FCDA64] px-2 py-1 text-xs font-medium text-[#003755]">Changes under review</span>
-                                @elseif ($campaign->status !== 'approved')
+                                @elseif ($campaign->status !== \App\Enums\CampaignStatus::Approved)
                                     <span class="rounded bg-[#FCDA64] px-2 py-1 text-xs font-medium text-[#003755]">
-                                        {{ $campaign->status === 'pending_review' ? 'Under review' : ucfirst(str_replace('_', ' ', $campaign->status)) }}
+                                        {{ $campaign->status->label() }}
                                     </span>
                                 @endif
 

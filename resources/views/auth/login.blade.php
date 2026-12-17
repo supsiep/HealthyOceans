@@ -44,4 +44,11 @@
             </x-primary-button>
         </div>
     </form>
+
+    @if (Route::has('register'))
+        <p class="mt-6 text-center text-sm text-gray-600">
+            {{ __("Don't have an account?") }}
+            <a class="font-semibold text-[#003755] underline hover:text-[#00C7D9]" href="{{ route('register') }}">{{ __('Sign up') }}</a>
+        </p>
+    @endif
 </x-guest-layout>

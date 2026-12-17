@@ -1186,6 +1186,9 @@ footer textarea::placeholder {
     .donate-button {
         padding: 8px 10px;
         font-size: .8rem;
+    }
+}
+
 .donation-page {
     min-height: 100vh;
     margin: 0;
@@ -1418,4 +1421,3 @@ footer textarea::placeholder {
         grid-template-columns: 1fr;
     }
 }
-}}

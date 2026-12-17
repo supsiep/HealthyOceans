@@ -8,9 +8,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-gray-100 p-6 text-[#003755]">
+<body class="flex min-h-screen flex-col bg-gray-100 text-[#003755]">
 
-<main class="mx-auto max-w-5xl">
+<x-header></x-header>
+
+<div class="w-full border-b-4 border-[#003755]"></div>
+
+<main class="mx-auto w-full max-w-5xl flex-1 p-6">
 
     <div class="mb-6">
         <h1 class="text-3xl font-bold">Campaign versions awaiting review</h1>
@@ -161,6 +165,8 @@
     @endif
 
 </main>
+
+<x-footer></x-footer>
 
 </body>
 </html>
